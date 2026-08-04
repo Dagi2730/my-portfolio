@@ -42,16 +42,13 @@ function App() {
       <section className="flex flex-col md:flex-row justify-between items-center px-8 py-20 max-w-6xl mx-auto gap-12">
         <div className="flex-1">
           <span className="text-[#C9932B] font-semibold text-xs tracking-widest uppercase">
-            SOFTWARE ENGINEERING STUDENT · AI & ML DEVELOPER
+            SOFTWARE ENGINEER · AI & ML DEVELOPER
           </span>
-          <h1 className={`text-4xl md:text-5xl font-bold mt-3 mb-6 leading-tight ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>
-            Hi, I'm Dagmawit Andargachew
+          <h1 className={`text-4xl md:text-6xl font-extrabold mt-3 mb-6 leading-tight ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>
+            Dagmawit <br /> Andargachew
           </h1>
-          <p className={`text-base md:text-lg mb-8 leading-relaxed ${darkMode ? 'text-gray-300' : 'text-[#667089]'}`}>
-            Bridging technical precision with full-stack and machine learning solutions — building intelligent systems, data pipelines, and responsive web apps that ship.
-          </p>
           <div className="flex gap-4">
-            <a href="#projects" className={`font-semibold px-6 py-3 rounded-lg transition ${darkMode ? 'bg-white text-gray-950 hover:bg-gray-200' : 'bg-[#1B2A4A] text-[#FAF8F4] hover:bg-opacity-90'}`}>
+            <a href="#projects" className={`font-semibold px-6 py-3 rounded-lg transition shadow-sm ${darkMode ? 'bg-white text-gray-950 hover:bg-gray-200' : 'bg-[#1B2A4A] text-[#FAF8F4] hover:bg-opacity-90'}`}>
               View my work
             </a>
             <a href="#contact" className={`border font-semibold px-6 py-3 rounded-lg transition ${darkMode ? 'border-gray-700 hover:border-[#C9932B] hover:text-[#C9932B]' : 'border-[#1B2A4A]/20 hover:border-[#C9932B] hover:text-[#C9932B]'}`}>
@@ -61,8 +58,34 @@ function App() {
         </div>
 
         {/* Real Headshot Photo Frame */}
-        <div className="w-64 h-64 md:w-80 md:h-80 rounded-full border-2 border-[#C9932B] overflow-hidden shadow-md flex items-center justify-center bg-gray-100">
+        <div className="w-64 h-64 md:w-80 md:h-80 rounded-full border-2 border-[#C9932B] overflow-hidden shadow-md flex items-center justify-center bg-gray-100 flex-shrink-0">
           <img src={headshot} alt="Dagmawit Andargachew" className="w-full h-full object-cover object-center" />
+        </div>
+      </section>
+
+      {/* About / Biography Section */}
+      <section id="about" className={`px-8 py-20 max-w-6xl mx-auto border-t ${darkMode ? 'border-gray-800' : 'border-[#E5E7EB]'}`}>
+        <div className="mb-12">
+          <h2 className={`text-3xl font-bold mt-1 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>About me</h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 text-sm md:text-base leading-relaxed">
+          <div>
+            <p className={`mb-6 ${darkMode ? 'text-gray-300' : 'text-[#1B2A4A]/80'}`}>
+              I am a final-year <strong className="text-[#C9932B]">Software Engineering student at Adama Science and Technology University (ASTU)</strong> and a dedicated AI & Machine Learning Developer based in Addis Ababa, Ethiopia. My focus lies at the intersection of robust backend engineering, intelligent LLM/RAG pipelines, and high-performance frontend interfaces.
+            </p>
+            <p className={`${darkMode ? 'text-gray-300' : 'text-[#1B2A4A]/80'}`}>
+              Whether developing end-to-end fraud detection models, building NLP-driven financial chatbots, or managing remote executive workflows and Google Workspace operations, I am driven by structural precision, technical excellence, and impactful execution.
+            </p>
+          </div>
+          <div>
+            <p className={`mb-6 ${darkMode ? 'text-gray-300' : 'text-[#1B2A4A]/80'}`}>
+              Recognized as a <strong className="text-[#C9932B]">WAAW Foundation Scholar</strong>, I actively combine my technical background with leadership roles—serving as a Technical Coordinator and Youth Lead for university student organizations, mentoring peers, and driving collaborative digital initiatives.
+            </p>
+            <p className={`${darkMode ? 'text-gray-300' : 'text-[#1B2A4A]/80'}`}>
+              I thrive in environments that challenge me to solve complex problems, optimize data pipelines, and ship production-ready software solutions that make a tangible difference.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -328,16 +351,6 @@ function App() {
             </p>
           </div>
 
-                    <div>
-            <div className="flex justify-between items-center mb-1 flex-wrap gap-2">
-              <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Technical Coordinator & Youth Lead — Rotaract Club / Ideeza Club, ASTU</h3>
-              <span className="text-xs text-[#C9932B] font-semibold">2025 – Present</span>
-            </div>
-            <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              Managed executive coordination, scheduled workshops, structured shared workspace administration, and drafted project proposals.
-            </p>
-          </div>
-
           <div>
             <div className="flex justify-between items-center mb-1 flex-wrap gap-2">
               <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Full-Stack Developer Intern — Omishtu-Joy Tech Solutions</h3>
@@ -358,23 +371,39 @@ function App() {
             </p>
           </div>
 
+          <div>
+            <div className="flex justify-between items-center mb-1 flex-wrap gap-2">
+              <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Technical Coordinator & Youth Lead — Rotaract Club / Ideeza Club, ASTU</h3>
+              <span className="text-xs text-[#C9932B] font-semibold">2025 – Present</span>
+            </div>
+            <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+              Managed executive coordination, scheduled workshops, structured shared workspace administration, and drafted project proposals.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* Contact Section */}
       <section id="contact" className={`px-8 py-20 max-w-6xl mx-auto border-t text-center ${darkMode ? 'border-gray-800' : 'border-[#E5E7EB]'}`}>
-        <h2 className={`text-3xl font-bold mb-4 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Let's Connect</h2>
-        <p className={`max-w-xl mx-auto mb-8 text-sm ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-          I'm always open to discussing new projects, machine learning opportunities, or tech roles. Reach out and let's build something amazing together!
-        </p>
-        <a href="mailto:dagmawitandargachew@gmail.com" className={`inline-block font-semibold px-8 py-3 rounded-lg transition ${darkMode ? 'bg-white text-gray-950 hover:bg-gray-200' : 'bg-[#1B2A4A] text-[#FAF8F4] hover:bg-opacity-90'}`}>
-          Get in Touch
-        </a>
+        <h2 className={`text-3xl font-bold mb-4 tracking-tight ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>LET'S DISCUSS.</h2>
+        <div className="my-6">
+          <a href="mailto:dagmawitandargachew@gmail.com" className={`text-xl md:text-2xl font-medium underline transition ${darkMode ? 'text-gray-300 hover:text-[#C9932B]' : 'text-[#1B2A4A] hover:text-[#C9932B]'}`}>
+            dagmawitandargachew@gmail.com
+          </a>
+        </div>
+        <div className="flex justify-center gap-6 mt-8 mb-12">
+          <a href="https://github.com/Dagi2730" target="_blank" rel="noopener noreferrer" className={`p-3 rounded-full border transition ${darkMode ? 'border-gray-800 bg-gray-900 text-gray-300 hover:text-[#C9932B]' : 'border-gray-300 bg-white text-[#1B2A4A] hover:text-[#C9932B]'}`} title="GitHub">
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/dagmawit-andargachew/" target="_blank" rel="noopener noreferrer" className={`p-3 rounded-full border transition ${darkMode ? 'border-gray-800 bg-gray-900 text-gray-300 hover:text-[#C9932B]' : 'border-gray-300 bg-white text-[#1B2A4A] hover:text-[#C9932B]'}`} title="LinkedIn">
+            LinkedIn
+          </a>
+        </div>
       </section>
 
       {/* Footer */}
       <footer className={`py-8 text-center text-xs border-t ${darkMode ? 'border-gray-800 text-gray-500' : 'border-[#E5E7EB] text-[#667089]'}`}>
-        © 2026 Dagmawit Andargachew. Built with React & Tailwind CSS.
+        © 2026 Dagmawit Andargachew — Addis Ababa, Ethiopia. Built with React & Tailwind CSS.
       </footer>
     </div>
   );
