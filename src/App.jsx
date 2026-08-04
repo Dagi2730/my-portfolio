@@ -25,6 +25,7 @@ function App() {
           <a href="#skills" className="hover:text-[#C9932B] transition">Skills</a>
           <a href="#projects" className="hover:text-[#C9932B] transition">Projects</a>
           <a href="#experience" className="hover:text-[#C9932B] transition">Experience</a>
+          <a href="#certifications" className="hover:text-[#C9932B] transition">Certifications</a>
           <a href="#contact" className="hover:text-[#C9932B] transition">Contact</a>
           
           {/* Dark / Light Mode Toggle Button */}
@@ -70,25 +71,25 @@ function App() {
       {/* About / Biography Section */}
       <section id="about" className={`px-8 py-20 max-w-6xl mx-auto border-t ${darkMode ? 'border-gray-800' : 'border-[#E5E7EB]'}`}>
         <div className="mb-12">
-          <span className="text-[#C9932B] text-xs font-semibold tracking-widest uppercase">BIOGRAPHY</span>
+          <span className="text-[#C9932B] text-xs font-semibold tracking-widest uppercase">01 / BIOGRAPHY</span>
           <h2 className={`text-3xl font-bold mt-1 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>About me</h2>
         </div>
 
         <div className={`grid grid-cols-1 md:grid-cols-2 gap-12 text-sm md:text-base leading-relaxed p-8 md:p-12 rounded-2xl border shadow-sm ${darkMode ? 'bg-gray-900/50 border-gray-800' : 'bg-white border-[#E5E7EB]'}`}>
           <div>
             <p className={`mb-6 ${darkMode ? 'text-gray-300' : 'text-[#1B2A4A]/80'}`}>
-              I am a <strong className="text-[#C9932B]">Software Engineer from Adama Science and Technology University (ASTU)</strong> and a dedicated AI & Machine Learning Developer based in Addis Ababa, Ethiopia. My focus lies at the intersection of robust backend engineering, intelligent LLM/RAG pipelines, and high-performance frontend interfaces.
+              I am a final-year <strong className="text-[#C9932B]">Software Engineering student at Adama Science and Technology University (ASTU)</strong>[cite: 1, 2] and a dedicated AI & Machine Learning Developer based in Addis Ababa, Ethiopia[cite: 2]. My focus lies at the intersection of robust backend engineering, intelligent LLM/RAG pipelines, and high-performance frontend interfaces.
             </p>
             <p className={`${darkMode ? 'text-gray-300' : 'text-[#1B2A4A]/80'}`}>
-              Whether developing end-to-end fraud detection models, building NLP-driven financial chatbots, or managing remote executive workflows and Google Workspace operations, I am driven by structural precision, technical excellence, and impactful execution.
+              Whether developing end-to-end fraud detection models, building NLP-driven financial chatbots[cite: 2], or managing remote executive workflows and Google Workspace operations[cite: 4, 8], I am driven by structural precision, technical excellence, and impactful execution.
             </p>
           </div>
           <div>
             <p className={`mb-6 ${darkMode ? 'text-gray-300' : 'text-[#1B2A4A]/80'}`}>
-              Recognized as a <strong className="text-[#C9932B]">WAAW Foundation Scholar</strong>, I actively combine my technical background with leadership roles—serving as a Technical Coordinator and Youth Lead for university student organizations, mentoring peers, and driving collaborative digital initiatives.
+              Recognized as a <strong className="text-[#C9932B]">WAAW Foundation Scholar</strong>[cite: 2], I actively combine my technical background with leadership roles—serving as a Technical Coordinator and Youth Lead for university student organizations[cite: 2, 4], mentoring peers, and driving collaborative digital initiatives.
             </p>
             <p className={`${darkMode ? 'text-gray-300' : 'text-[#1B2A4A]/80'}`}>
-              I thrive in environments that challenge me to solve complex problems, optimize data pipelines, and ship production-ready software solutions that make a tangible difference.
+              I thrive in environments that challenge me to solve complex problems, optimize data pipelines, and ship production-ready software solutions that make a tangible difference[cite: 2].
             </p>
           </div>
         </div>
@@ -168,7 +169,7 @@ function App() {
       <section id="projects" className={`px-8 py-20 max-w-6xl mx-auto border-t ${darkMode ? 'border-gray-800' : 'border-[#E5E7EB]'}`}>
         <div className="flex justify-between items-end mb-12 flex-wrap gap-4">
           <div>
-            <span className="text-[#C9932B] text-xs font-semibold tracking-widest uppercase">PROJECTS</span>
+            <span className="text-[#C9932B] text-xs font-semibold tracking-widest uppercase">02 / PROJECTS</span>
             <h2 className={`text-3xl font-bold mt-1 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Selected work</h2>
           </div>
           <div className="flex gap-2 flex-wrap text-xs font-semibold">
@@ -347,40 +348,98 @@ function App() {
           <div className="relative">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1 gap-1">
               <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Web Developer & Data Analyst (Freelance)</h3>
-              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">08/2024 – Present</span>
+              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">08/2024 – Present[cite: 2]</span>
             </div>
             <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              Designing full-stack web applications and machine learning/data pipelines for clients, delivering responsive UIs and tailored Python analytics solutions.
+              Designing full-stack web applications and machine learning/data pipelines for clients, delivering responsive UIs and tailored Python analytics solutions[cite: 2].
             </p>
           </div>
 
           <div className="relative">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1 gap-1">
               <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Full-Stack Developer Intern — Omishtu-Joy Tech Solutions</h3>
-              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">08/2025 – 11/2025</span>
+              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">08/2025 – 11/2025[cite: 2]</span>
             </div>
             <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              Engineered responsive user interfaces using Vue.js and Inertia.js, integrated RESTful backend APIs, and managed client website deployments via cPanel.
+              Engineered responsive user interfaces using Vue.js and Inertia.js, integrated RESTful backend APIs, and managed client website deployments via cPanel[cite: 2].
             </p>
           </div>
 
           <div className="relative">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1 gap-1">
               <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Sales & Customer Support Assistant — Safe Transport Service</h3>
-              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">05/2025 – 08/2025</span>
+              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">05/2025 – 08/2025[cite: 4, 8]</span>
             </div>
             <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              Accurately entered and updated client records, managed daily structured remote workflows, and handled professional correspondence with zero error tolerance.
+              Accurately entered and updated client records, managed daily structured remote workflows, and handled professional correspondence with zero error tolerance[cite: 4, 8].
             </p>
           </div>
 
           <div className="relative">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1 gap-1">
               <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Technical Coordinator & Youth Lead — Rotaract Club / Ideeza Club, ASTU</h3>
-              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">2025 – Present</span>
+              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">2025 – Present[cite: 2]</span>
             </div>
             <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              Managed executive coordination, scheduled workshops, structured shared workspace administration, and drafted project proposals.
+              Managed executive coordination, scheduled workshops, structured shared workspace administration, and drafted project proposals[cite: 2, 4].
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Certifications Section */}
+      <section id="certifications" className={`px-8 py-20 max-w-6xl mx-auto border-t ${darkMode ? 'border-gray-800' : 'border-[#E5E7EB]'}`}>
+        <div className="mb-12">
+          <span className="text-[#C9932B] text-xs font-semibold tracking-widest uppercase">03 / CREDENTIALS</span>
+          <h2 className={`text-3xl font-bold mt-1 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Certifications & Training</h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className={`p-6 rounded-2xl border transition hover:shadow-md ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">Data Science & AI</span>
+            <h3 className={`text-lg font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Kifiya AI Mastery Program</h3>
+            <p className={`text-xs ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+              12-week intensive data science track covering Python, SQL, Exploratory Data Analysis (EDA), and Machine Learning[cite: 2, 4].
+            </p>
+          </div>
+
+          <div className={`p-6 rounded-2xl border transition hover:shadow-md ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">Scholarship & STEM</span>
+            <h3 className={`text-lg font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>WAAW Foundation Scholar</h3>
+            <p className={`text-xs ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+              Data Science Foundations and leadership scholarship recipient recognizing academic excellence in STEM[cite: 2, 4].
+            </p>
+          </div>
+
+          <div className={`p-6 rounded-2xl border transition hover:shadow-md ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">Hackathon</span>
+            <h3 className={`text-lg font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Cursor AI Hackathon Ethiopia</h3>
+            <p className={`text-xs ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+              Certificate of participation at Adwa Museum, in partnership with the Ministry of Innovation and Technology (MinT) and Ethio telecom.
+            </p>
+          </div>
+
+          <div className={`p-6 rounded-2xl border transition hover:shadow-md ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">Virtual Assistance</span>
+            <h3 className={`text-lg font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Virtual Assistant Training</h3>
+            <p className={`text-xs ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+              Mastered task management, productivity suites, and remote executive support workflows[cite: 4, 8].
+            </p>
+          </div>
+
+          <div className={`p-6 rounded-2xl border transition hover:shadow-md ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">Data Administration</span>
+            <h3 className={`text-lg font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Data Entry Certificate</h3>
+            <p className={`text-xs ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+              Validated proficiency in advanced Microsoft Excel functions, data management, and professional filing systems[cite: 4, 8].
+            </p>
+          </div>
+
+          <div className={`p-6 rounded-2xl border transition hover:shadow-md ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">Professional Training</span>
+            <h3 className={`text-lg font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Udacity & Coursera Certifications</h3>
+            <p className={`text-xs ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+              Completed specialized coursework focusing on programming fundamentals, web development, and cloud tools.
             </p>
           </div>
         </div>
@@ -409,7 +468,7 @@ function App() {
 
       {/* Footer */}
       <footer className={`py-8 text-center text-xs border-t ${darkMode ? 'border-gray-800 text-gray-500' : 'border-[#E5E7EB] text-[#667089]'}`}>
-        © 2026 Dagmawit Andargachew — Addis Ababa, Ethiopia.
+        © 2026 Dagmawit Andargachew — Addis Ababa, Ethiopia. Built with React & Tailwind CSS.
       </footer>
     </div>
   );
