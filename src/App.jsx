@@ -77,18 +77,18 @@ function App() {
         <div className={`grid grid-cols-1 md:grid-cols-2 gap-12 text-sm md:text-base leading-relaxed p-8 md:p-12 rounded-2xl border shadow-sm ${darkMode ? 'bg-gray-900/50 border-gray-800' : 'bg-white border-[#E5E7EB]'}`}>
           <div>
             <p className={`mb-6 ${darkMode ? 'text-gray-300' : 'text-[#1B2A4A]/80'}`}>
-              I am a final-year <strong className="text-[#C9932B]">Software Engineering student at Adama Science and Technology University (ASTU)</strong>[cite: 1, 2] and a dedicated AI & Machine Learning Developer based in Addis Ababa, Ethiopia[cite: 2]. My focus lies at the intersection of robust backend engineering, intelligent LLM/RAG pipelines, and high-performance frontend interfaces.
+              I am a <strong className="text-[#C9932B]">Software Engineer from Adama Science and Technology University (ASTU)</strong> and a dedicated AI & Machine Learning Developer based in Addis Ababa, Ethiopia. My focus lies at the intersection of robust backend engineering, intelligent LLM/RAG pipelines, and high-performance frontend interfaces.
             </p>
             <p className={`${darkMode ? 'text-gray-300' : 'text-[#1B2A4A]/80'}`}>
-              Whether developing end-to-end fraud detection models, building NLP-driven financial chatbots[cite: 2], or managing remote executive workflows and Google Workspace operations[cite: 4, 8], I am driven by structural precision, technical excellence, and impactful execution.
+              Whether developing end-to-end fraud detection models, building NLP-driven financial chatbots, or managing remote executive workflows and Google Workspace operations, I am driven by structural precision, technical excellence, and impactful execution.
             </p>
           </div>
           <div>
             <p className={`mb-6 ${darkMode ? 'text-gray-300' : 'text-[#1B2A4A]/80'}`}>
-              Recognized as a <strong className="text-[#C9932B]">WAAW Foundation Scholar</strong>[cite: 2], I actively combine my technical background with leadership roles—serving as a Technical Coordinator and Youth Lead for university student organizations[cite: 2, 4], mentoring peers, and driving collaborative digital initiatives.
+              Recognized as a <strong className="text-[#C9932B]">WAAW Foundation Scholar</strong>, I actively combine my technical background with leadership roles—serving as a Technical Coordinator and Youth Lead for university student organizations, mentoring peers, and driving collaborative digital initiatives.
             </p>
             <p className={`${darkMode ? 'text-gray-300' : 'text-[#1B2A4A]/80'}`}>
-              I thrive in environments that challenge me to solve complex problems, optimize data pipelines, and ship production-ready software solutions that make a tangible difference[cite: 2].
+              I thrive in environments that challenge me to solve complex problems, optimize data pipelines, and ship production-ready software solutions that make a tangible difference.
             </p>
           </div>
         </div>
