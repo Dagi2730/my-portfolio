@@ -42,13 +42,13 @@ function App() {
       <section className="flex flex-col md:flex-row justify-between items-center px-8 py-20 max-w-6xl mx-auto gap-12">
         <div className="flex-1">
           <span className="text-[#C9932B] font-semibold text-xs tracking-widest uppercase">
-            SOFTWARE ENGINEERING STUDENT · ML DEVELOPER
+            SOFTWARE ENGINEERING STUDENT · AI & ML DEVELOPER
           </span>
           <h1 className={`text-4xl md:text-5xl font-bold mt-3 mb-6 leading-tight ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>
             Hi, I'm Dagmawit Andargachew
           </h1>
           <p className={`text-base md:text-lg mb-8 leading-relaxed ${darkMode ? 'text-gray-300' : 'text-[#667089]'}`}>
-            Bridging technical precision with executive operations — building AI agents and automations that ship, not just prototype.
+            Bridging technical precision with full-stack and machine learning solutions — building intelligent systems, data pipelines, and responsive web apps that ship.
           </p>
           <div className="flex gap-4">
             <a href="#projects" className={`font-semibold px-6 py-3 rounded-lg transition ${darkMode ? 'bg-white text-gray-950 hover:bg-gray-200' : 'bg-[#1B2A4A] text-[#FAF8F4] hover:bg-opacity-90'}`}>
@@ -73,97 +73,227 @@ function App() {
           <h2 className={`text-3xl font-bold mt-1 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>What I work with</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <div className={`p-8 rounded-xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
-            <h3 className={`text-lg font-bold mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Technical expertise</h3>
-            <p className={`text-sm leading-relaxed ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              Python, PyTorch, FastAPI, JavaScript, SQL, Git
-            </p>
+            <h3 className={`text-xl font-bold mb-4 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>AI & Data Science</h3>
+            <ul className={`space-y-2 text-sm ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+              <li>• Python, PyTorch & Scikit-learn</li>
+              <li>• LangChain & RAG Pipelines</li>
+              <li>• Vector Databases (FAISS)</li>
+              <li>• SQL & Data Pipelines</li>
+            </ul>
           </div>
 
           <div className={`p-8 rounded-xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
-            <h3 className={`text-lg font-bold mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Professional operations</h3>
-            <p className={`text-sm leading-relaxed ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              Workflow automation, HubSpot CRM, data management, executive support
-            </p>
+            <h3 className={`text-xl font-bold mb-4 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Full-Stack Development</h3>
+            <ul className={`space-y-2 text-sm ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+              <li>• React & Next.js</li>
+              <li>• Vue.js & Inertia.js</li>
+              <li>• FastAPI & Node.js</li>
+              <li>• Tailwind CSS & UI Design</li>
+            </ul>
           </div>
 
           <div className={`p-8 rounded-xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
-            <h3 className={`text-lg font-bold mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Tools & platforms</h3>
-            <p className={`text-sm leading-relaxed ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              VS Code, Linux, Netlify, Google Workspace
-            </p>
+            <h3 className={`text-xl font-bold mb-4 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Professional Operations</h3>
+            <ul className={`space-y-2 text-sm ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+              <li>• Google Workspace Administration</li>
+              <li>• Workflow Automation & Tooling</li>
+              <li>• Data Entry & Accuracy Verification</li>
+              <li>• Executive Support & Coordination</li>
+            </ul>
+          </div>
+
+          <div className={`p-8 rounded-xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <h3 className={`text-xl font-bold mb-4 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Tools & Infrastructure</h3>
+            <ul className={`space-y-2 text-sm ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+              <li>• Git & GitHub Version Control</li>
+              <li>• Docker & API Testing (Postman)</li>
+              <li>• cPanel Web Hosting Management</li>
+              <li>• VS Code & Linux Workflows</li>
+            </ul>
+          </div>
+
+          <div className={`p-8 rounded-xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <h3 className={`text-xl font-bold mb-4 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Soft Skills & Leadership</h3>
+            <ul className={`space-y-2 text-sm ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+              <li>• Executive Communication & Reporting</li>
+              <li>• Cross-Functional Team Leadership</li>
+              <li>• Structured Problem Solving</li>
+              <li>• Fast Learning & Adaptability</li>
+            </ul>
+          </div>
+
+          <div className={`p-8 rounded-xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <h3 className={`text-xl font-bold mb-4 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Spreadsheet & Analytics</h3>
+            <ul className={`space-y-2 text-sm ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+              <li>• Advanced Google Sheets & Excel</li>
+              <li>• Streamlit Dashboard Development</li>
+              <li>• Pivot Tables & Automated Trackers</li>
+              <li>• Technical Workflow Documentation</li>
+            </ul>
           </div>
         </div>
       </section>
 
       {/* Projects Section */}
       <section id="projects" className={`px-8 py-20 max-w-6xl mx-auto border-t ${darkMode ? 'border-gray-800' : 'border-[#E5E7EB]'}`}>
-        <div className="mb-12">
-          <span className="text-[#C9932B] text-xs font-semibold tracking-widest uppercase">PROJECTS</span>
-          <h2 className={`text-3xl font-bold mt-1 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Selected work</h2>
+        <div className="flex justify-between items-end mb-12 flex-wrap gap-4">
+          <div>
+            <span className="text-[#C9932B] text-xs font-semibold tracking-widest uppercase">02 / PROJECTS</span>
+            <h2 className={`text-3xl font-bold mt-1 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Selected work</h2>
+          </div>
+          <div className="flex gap-2 flex-wrap text-xs font-semibold">
+            <span className={`px-3 py-1 rounded-full border ${darkMode ? 'border-gray-700 bg-gray-900 text-[#C9932B]' : 'border-[#E5E7EB] bg-white text-[#C9932B]'}`}>All Projects</span>
+            <span className={`px-3 py-1 rounded-full border ${darkMode ? 'border-gray-800 text-gray-400' : 'border-transparent text-[#667089]'}`}>AI / ML</span>
+            <span className={`px-3 py-1 rounded-full border ${darkMode ? 'border-gray-800 text-gray-400' : 'border-transparent text-[#667089]'}`}>Full Stack</span>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Project 1 */}
-          <div className={`rounded-xl border overflow-hidden flex flex-col justify-between transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
-            <div className={`h-40 flex items-center justify-center text-xs tracking-wider uppercase font-medium ${darkMode ? 'bg-[#1B2A4A] text-gray-300' : 'bg-[#1B2A4A] text-gray-200'}`}>
-              screenshot
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Project 1: Ethio-Vitality AI */}
+          <div className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition group ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <div className="h-48 overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Ethio-Vitality AI" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
             </div>
             <div className="p-6">
-              <h3 className={`text-xl font-bold mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Time-series forecasting</h3>
+              <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">AI & Healthcare</span>
+              <h3 className={`text-xl font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Ethio-Vitality AI</h3>
               <p className={`text-sm mb-6 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-                Deep learning model for demand prediction
+                Gemini-powered wellness platform with Amharic/English support, role-based portals, and biometric simulator[cite: 2].
               </p>
               <div className="flex gap-2 mb-6 flex-wrap">
-                <span className={`text-xs px-3 py-1 rounded font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>Python</span>
-                <span className={`text-xs px-3 py-1 rounded font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>PyTorch</span>
+                <span className={`text-xs px-3 py-1 rounded-md font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>FastAPI</span>
+                <span className={`text-xs px-3 py-1 rounded-md font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>Gemini API</span>
               </div>
               <div className="flex gap-4 text-sm font-semibold text-[#C9932B]">
-                <a href="#live" className="hover:underline">Live demo</a>
-                <a href="#github" className="hover:underline">GitHub</a>
+                <a href="https://github.com/Dagi2730" target="_blank" rel="noopener noreferrer" className="hover:underline flex items-center gap-1">GitHub Code ↗</a>
               </div>
             </div>
           </div>
 
-          {/* Project 2 */}
-          <div className={`rounded-xl border overflow-hidden flex flex-col justify-between transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
-            <div className={`h-40 flex items-center justify-center text-xs tracking-wider uppercase font-medium ${darkMode ? 'bg-[#1B2A4A] text-gray-300' : 'bg-[#1B2A4A] text-gray-200'}`}>
-              screenshot
+          {/* Project 2: CrediTrust RAG Bot */}
+          <div className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition group ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <div className="h-48 overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="CrediTrust RAG Bot" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
             </div>
             <div className="p-6">
-              <h3 className={`text-xl font-bold mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Inventory app</h3>
+              <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">AI & NLP</span>
+              <h3 className={`text-xl font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>CrediTrust RAG Bot</h3>
               <p className={`text-sm mb-6 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-                Full-stack inventory management with FastAPI
+                NLP-driven chatbot built with LangChain, FAISS, and sentence-transformers for document-grounded financial Q&A[cite: 2].
               </p>
               <div className="flex gap-2 mb-6 flex-wrap">
-                <span className={`text-xs px-3 py-1 rounded font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>FastAPI</span>
-                <span className={`text-xs px-3 py-1 rounded font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>React</span>
+                <span className={`text-xs px-3 py-1 rounded-md font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>LangChain</span>
+                <span className={`text-xs px-3 py-1 rounded-md font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>Python</span>
               </div>
               <div className="flex gap-4 text-sm font-semibold text-[#C9932B]">
-                <a href="#live" className="hover:underline">Live demo</a>
-                <a href="#github" className="hover:underline">GitHub</a>
+                <a href="https://github.com/Dagi2730" target="_blank" rel="noopener noreferrer" className="hover:underline flex items-center gap-1">GitHub Code ↗</a>
               </div>
             </div>
           </div>
 
-          {/* Project 3 */}
-          <div className={`rounded-xl border overflow-hidden flex flex-col justify-between transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
-            <div className={`h-40 flex items-center justify-center text-xs tracking-wider uppercase font-medium ${darkMode ? 'bg-[#1B2A4A] text-gray-300' : 'bg-[#1B2A4A] text-gray-200'}`}>
-              screenshot
+          {/* Project 3: Adey Fraud Detection */}
+          <div className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition group ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <div className="h-48 overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" alt="Adey Fraud Detection" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
             </div>
             <div className="p-6">
-              <h3 className={`text-xl font-bold mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>CrediTrust RAG bot</h3>
+              <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">Machine Learning</span>
+              <h3 className={`text-xl font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Adey Fraud Detection</h3>
               <p className={`text-sm mb-6 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-                Complaint-analysis chatbot using LangChain + FAISS
+                End-to-end machine learning system covering the full data lifecycle from preprocessing to feature engineering[cite: 7].
               </p>
               <div className="flex gap-2 mb-6 flex-wrap">
-                <span className={`text-xs px-3 py-1 rounded font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>LangChain</span>
-                <span className={`text-xs px-3 py-1 rounded font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>Gemini</span>
+                <span className={`text-xs px-3 py-1 rounded-md font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>Python</span>
+                <span className={`text-xs px-3 py-1 rounded-md font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>Scikit-learn</span>
               </div>
               <div className="flex gap-4 text-sm font-semibold text-[#C9932B]">
-                <a href="#live" className="hover:underline">Live demo</a>
-                <a href="#github" className="hover:underline">GitHub</a>
+                <a href="https://github.com/Dagi2730" target="_blank" rel="noopener noreferrer" className="hover:underline flex items-center gap-1">GitHub Code ↗</a>
+              </div>
+            </div>
+          </div>
+
+          {/* Project 4: Anditours Platform */}
+          <div className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition group ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <div className="h-48 overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=80" alt="Anditours Platform" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </div>
+            <div className="p-6">
+              <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">Full Stack</span>
+              <h3 className={`text-xl font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Anditours Platform</h3>
+              <p className={`text-sm mb-6 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+                Full-stack travel and cultural exploration platform built with React, Node.js, Express, and MongoDB[cite: 7].
+              </p>
+              <div className="flex gap-2 mb-6 flex-wrap">
+                <span className={`text-xs px-3 py-1 rounded-md font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>React</span>
+                <span className={`text-xs px-3 py-1 rounded-md font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>Node.js</span>
+              </div>
+              <div className="flex gap-4 text-sm font-semibold text-[#C9932B]">
+                <a href="https://github.com/Dagi2730" target="_blank" rel="noopener noreferrer" className="hover:underline flex items-center gap-1">GitHub Code ↗</a>
+              </div>
+            </div>
+          </div>
+
+          {/* Project 5: Shoppy E-Commerce */}
+          <div className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition group ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <div className="h-48 overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=600&q=80" alt="Shoppy E-Commerce" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </div>
+            <div className="p-6">
+              <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">E-Commerce</span>
+              <h3 className={`text-xl font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Shoppy E-Commerce</h3>
+              <p className={`text-sm mb-6 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+                Modern e-commerce application built with React and Tailwind CSS featuring complex cart state management[cite: 3].
+              </p>
+              <div className="flex gap-2 mb-6 flex-wrap">
+                <span className={`text-xs px-3 py-1 rounded-md font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>React</span>
+                <span className={`text-xs px-3 py-1 rounded-md font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>Tailwind CSS</span>
+              </div>
+              <div className="flex gap-4 text-sm font-semibold text-[#C9932B]">
+                <a href="https://github.com/Dagi2730" target="_blank" rel="noopener noreferrer" className="hover:underline flex items-center gap-1">GitHub Code ↗</a>
+              </div>
+            </div>
+          </div>
+
+          {/* Project 6: Yishak Arts Portfolio */}
+          <div className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition group ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <div className="h-48 overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=600&q=80" alt="Yishak Arts Portfolio" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </div>
+            <div className="p-6">
+              <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">Full Stack & CMS</span>
+              <h3 className={`text-xl font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Yishak Arts Portfolio</h3>
+              <p className={`text-sm mb-6 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+                Online art gallery and client portfolio built using Vue.js, Laravel, and Inertia.js with cPanel deployment[cite: 3].
+              </p>
+              <div className="flex gap-2 mb-6 flex-wrap">
+                <span className={`text-xs px-3 py-1 rounded-md font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>Laravel</span>
+                <span className={`text-xs px-3 py-1 rounded-md font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>Vue.js</span>
+              </div>
+              <div className="flex gap-4 text-sm font-semibold text-[#C9932B]">
+                <a href="https://github.com/Dagi2730" target="_blank" rel="noopener noreferrer" className="hover:underline flex items-center gap-1">GitHub Code ↗</a>
+              </div>
+            </div>
+          </div>
+
+          {/* Project 7: Automated Inventory Systems */}
+          <div className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition group ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
+            <div className="h-48 overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="Automated Inventory Systems" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </div>
+            <div className="p-6">
+              <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">Data Automation</span>
+              <h3 className={`text-xl font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Automated Inventory Systems</h3>
+              <p className={`text-sm mb-6 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+                Custom Google Sheets templates and financial tracking models utilizing advanced functions (SUMIFS, VLOOKUP)[cite: 6].
+              </p>
+              <div className="flex gap-2 mb-6 flex-wrap">
+                <span className={`text-xs px-3 py-1 rounded-md font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>Google Sheets</span>
+                <span className={`text-xs px-3 py-1 rounded-md font-medium ${darkMode ? 'bg-gray-800 text-[#C9932B]' : 'bg-[#FAF8F4] text-[#C9932B] border border-gray-200'}`}>Python</span>
+              </div>
+              <div className="flex gap-4 text-sm font-semibold text-[#C9932B]">
+                <a href="https://github.com/Dagi2730" target="_blank" rel="noopener noreferrer" className="hover:underline flex items-center gap-1">GitHub Code ↗</a>
               </div>
             </div>
           </div>
@@ -180,39 +310,41 @@ function App() {
         <div className="space-y-8 max-w-3xl border-l-2 border-[#C9932B]/40 pl-6 ml-2">
           <div>
             <div className="flex justify-between items-center mb-1 flex-wrap">
-              <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Virtual Assistant — Effortless Help LLC</h3>
-              <span className="text-xs text-[#C9932B] font-semibold">Current</span>
+              <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Full-Stack Developer Intern — Omishtu-Joy Tech Solutions</h3>
+              <span className="text-xs text-[#C9932B] font-semibold">08/2025 – 11/2025[cite: 2]</span>
             </div>
             <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              Handling remote operational tasks, client outreach coordination, and digital workflow management.
+              Engineered responsive user interfaces using Vue.js and Inertia.js, integrated RESTful backend APIs, and managed client website deployments via cPanel[cite: 2].
             </p>
           </div>
 
           <div>
             <div className="flex justify-between items-center mb-1 flex-wrap">
-              <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Software Engineering Student — ASTU</h3>
-              <span className="text-xs text-[#C9932B] font-semibold">Final year, expected 2027</span>
+              <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Technical Coordinator & Youth Lead — Rotaract Club / Ideeza Club, ASTU</h3>
+              <span className="text-xs text-[#C9932B] font-semibold">2025 – Present[cite: 2]</span>
             </div>
             <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              Focusing on full-stack web engineering, algorithms, and applied machine learning architectures.
+              Managed executive coordination, scheduled workshops, structured shared workspace administration, and drafted project proposals[cite: 2, 4].
             </p>
           </div>
 
           <div>
             <div className="flex justify-between items-center mb-1 flex-wrap">
-              <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>WAAW Foundation Scholarship recipient</h3>
+              <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Software Engineering Student — Adama Science and Technology University</h3>
+              <span className="text-xs text-[#C9932B] font-semibold">Final Year Student[cite: 1]</span>
             </div>
             <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              Recognized for academic excellence and leadership potential in STEM disciplines.
+              Focusing on software architecture, advanced algorithms, and machine learning systems[cite: 2].
             </p>
           </div>
 
           <div>
             <div className="flex justify-between items-center mb-1 flex-wrap">
-              <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Student leadership roles</h3>
+              <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>WAAW Foundation Scholar</h3>
+              <span className="text-xs text-[#C9932B] font-semibold">2026[cite: 4]</span>
             </div>
             <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              University church community senior secretary, Rotaract Club technical coordinator, and Ideeza Club youth lead.
+              Recognized for academic excellence and leadership potential in STEM disciplines[cite: 2].
             </p>
           </div>
         </div>
@@ -224,7 +356,7 @@ function App() {
         <p className={`max-w-xl mx-auto mb-8 text-sm ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
           I'm always open to discussing new projects, machine learning opportunities, or tech roles. Reach out and let's build something amazing together!
         </p>
-        <a href="mailto:dagmawit@example.com" className={`inline-block font-semibold px-8 py-3 rounded-lg transition ${darkMode ? 'bg-white text-gray-950 hover:bg-gray-200' : 'bg-[#1B2A4A] text-[#FAF8F4] hover:bg-opacity-90'}`}>
+        <a href="mailto:dagmawitandargachew@gmail.com" className={`inline-block font-semibold px-8 py-3 rounded-lg transition ${darkMode ? 'bg-white text-gray-950 hover:bg-gray-200' : 'bg-[#1B2A4A] text-[#FAF8F4] hover:bg-opacity-90'}`}>
           Get in Touch
         </a>
       </section>
