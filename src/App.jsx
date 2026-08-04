@@ -70,7 +70,7 @@ function App() {
       {/* About / Biography Section */}
       <section id="about" className={`px-8 py-20 max-w-6xl mx-auto border-t ${darkMode ? 'border-gray-800' : 'border-[#E5E7EB]'}`}>
         <div className="mb-12">
-          <span className="text-[#C9932B] text-xs font-semibold tracking-widest uppercase">01 / BIOGRAPHY</span>
+          <span className="text-[#C9932B] text-xs font-semibold tracking-widest uppercase">BIOGRAPHY</span>
           <h2 className={`text-3xl font-bold mt-1 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>About me</h2>
         </div>
 
@@ -168,7 +168,7 @@ function App() {
       <section id="projects" className={`px-8 py-20 max-w-6xl mx-auto border-t ${darkMode ? 'border-gray-800' : 'border-[#E5E7EB]'}`}>
         <div className="flex justify-between items-end mb-12 flex-wrap gap-4">
           <div>
-            <span className="text-[#C9932B] text-xs font-semibold tracking-widest uppercase">02 / PROJECTS</span>
+            <span className="text-[#C9932B] text-xs font-semibold tracking-widest uppercase">PROJECTS</span>
             <h2 className={`text-3xl font-bold mt-1 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Selected work</h2>
           </div>
           <div className="flex gap-2 flex-wrap text-xs font-semibold">
@@ -347,40 +347,40 @@ function App() {
           <div className="relative">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1 gap-1">
               <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Web Developer & Data Analyst (Freelance)</h3>
-              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">08/2024 – Present[cite: 2]</span>
+              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">08/2024 – Present</span>
             </div>
             <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              Designing full-stack web applications and machine learning/data pipelines for clients, delivering responsive UIs and tailored Python analytics solutions[cite: 2].
+              Designing full-stack web applications and machine learning/data pipelines for clients, delivering responsive UIs and tailored Python analytics solutions.
             </p>
           </div>
 
           <div className="relative">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1 gap-1">
               <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Full-Stack Developer Intern — Omishtu-Joy Tech Solutions</h3>
-              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">08/2025 – 11/2025[cite: 2]</span>
+              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">08/2025 – 11/2025</span>
             </div>
             <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              Engineered responsive user interfaces using Vue.js and Inertia.js, integrated RESTful backend APIs, and managed client website deployments via cPanel[cite: 2].
+              Engineered responsive user interfaces using Vue.js and Inertia.js, integrated RESTful backend APIs, and managed client website deployments via cPanel.
             </p>
           </div>
 
           <div className="relative">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1 gap-1">
               <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Sales & Customer Support Assistant — Safe Transport Service</h3>
-              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">05/2025 – 08/2025[cite: 4, 8]</span>
+              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">05/2025 – 08/2025</span>
             </div>
             <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              Accurately entered and updated client records, managed daily structured remote workflows, and handled professional correspondence with zero error tolerance[cite: 4, 8].
+              Accurately entered and updated client records, managed daily structured remote workflows, and handled professional correspondence with zero error tolerance.
             </p>
           </div>
 
           <div className="relative">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1 gap-1">
               <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Technical Coordinator & Youth Lead — Rotaract Club / Ideeza Club, ASTU</h3>
-              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">2025 – Present[cite: 2]</span>
+              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">2025 – Present</span>
             </div>
             <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              Managed executive coordination, scheduled workshops, structured shared workspace administration, and drafted project proposals[cite: 2, 4].
+              Managed executive coordination, scheduled workshops, structured shared workspace administration, and drafted project proposals.
             </p>
           </div>
         </div>
