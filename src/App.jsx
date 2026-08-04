@@ -335,9 +335,9 @@ function App() {
 
         <div className="space-y-8 max-w-3xl border-l-2 border-[#C9932B]/40 pl-6 ml-2">
           <div className="relative">
-            <div className="flex justify-between items-center mb-1 flex-wrap gap-2">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1 gap-1">
               <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Virtual Assistant & Operations — Effortless Help LLC</h3>
-              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full">Current</span>
+              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">Current</span>
             </div>
             <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
               Handling remote operational tasks, client outreach coordination, and digital workflow management with precision and executive organization.
@@ -345,9 +345,9 @@ function App() {
           </div>
 
           <div className="relative">
-            <div className="flex justify-between items-center mb-1 flex-wrap gap-2">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1 gap-1">
               <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Web Developer & Data Analyst (Freelance)</h3>
-              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full">08/2024 – Present[cite: 2]</span>
+              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">08/2024 – Present[cite: 2]</span>
             </div>
             <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
               Designing full-stack web applications and machine learning/data pipelines for clients, delivering responsive UIs and tailored Python analytics solutions[cite: 2].
@@ -355,9 +355,9 @@ function App() {
           </div>
 
           <div className="relative">
-            <div className="flex justify-between items-center mb-1 flex-wrap gap-2">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1 gap-1">
               <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Full-Stack Developer Intern — Omishtu-Joy Tech Solutions</h3>
-              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full">08/2025 – 11/2025[cite: 2]</span>
+              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">08/2025 – 11/2025[cite: 2]</span>
             </div>
             <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
               Engineered responsive user interfaces using Vue.js and Inertia.js, integrated RESTful backend APIs, and managed client website deployments via cPanel[cite: 2].
@@ -365,9 +365,9 @@ function App() {
           </div>
 
           <div className="relative">
-            <div className="flex justify-between items-center mb-1 flex-wrap gap-2">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1 gap-1">
               <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Sales & Customer Support Assistant — Safe Transport Service</h3>
-              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full">05/2025 – 08/2025[cite: 4, 8]</span>
+              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">05/2025 – 08/2025[cite: 4, 8]</span>
             </div>
             <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
               Accurately entered and updated client records, managed daily structured remote workflows, and handled professional correspondence with zero error tolerance[cite: 4, 8].
@@ -375,9 +375,9 @@ function App() {
           </div>
 
           <div className="relative">
-            <div className="flex justify-between items-center mb-1 flex-wrap gap-2">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1 gap-1">
               <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Technical Coordinator & Youth Lead — Rotaract Club / Ideeza Club, ASTU</h3>
-              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full">2025 – Present[cite: 2]</span>
+              <span className="text-xs text-[#C9932B] font-semibold bg-[#C9932B]/10 px-3 py-1 rounded-full w-fit">2025 – Present[cite: 2]</span>
             </div>
             <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
               Managed executive coordination, scheduled workshops, structured shared workspace administration, and drafted project proposals[cite: 2, 4].
@@ -391,15 +391,10 @@ function App() {
         <div className={`inline-block mb-3 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest ${darkMode ? 'bg-gray-900 text-[#C9932B] border border-gray-800' : 'bg-amber-50 text-[#C9932B] border border-amber-200'}`}>
           Get in Touch
         </div>
-        <h2 className={`text-4xl md:text-6xl font-extrabold mb-8 tracking-tight ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>
-          LET'S DISCUSS.
+        <h2 className={`text-3xl md:text-4xl font-bold mb-8 tracking-tight ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>
+          Let's Connect
         </h2>
-        <div className="my-6">
-          <a href="mailto:dagmawitandargachew@gmail.com" className={`text-xl md:text-3xl font-bold underline decoration-[#C9932B] underline-offset-8 transition hover:text-[#C9932B] ${darkMode ? 'text-gray-100' : 'text-[#1B2A4A]'}`}>
-            dagmawitandargachew@gmail.com
-          </a>
-        </div>
-        <div className="flex justify-center gap-4 mt-10 flex-wrap">
+        <div className="flex justify-center gap-4 mt-6 flex-wrap">
           <a href="mailto:dagmawitandargachew@gmail.com" className={`px-8 py-4 rounded-xl font-semibold transition shadow-md transform hover:-translate-y-0.5 ${darkMode ? 'bg-white text-gray-950 hover:bg-gray-200' : 'bg-[#1B2A4A] text-[#FAF8F4] hover:bg-opacity-90'}`}>
             Send Email ✉️
           </a>
@@ -414,7 +409,7 @@ function App() {
 
       {/* Footer */}
       <footer className={`py-8 text-center text-xs border-t ${darkMode ? 'border-gray-800 text-gray-500' : 'border-[#E5E7EB] text-[#667089]'}`}>
-        © 2026 Dagmawit Andargachew — Addis Ababa, Ethiopia. Built with React & Tailwind CSS.
+        © 2026 Dagmawit Andargachew — Addis Ababa, Ethiopia.
       </footer>
     </div>
   );
