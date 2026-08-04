@@ -4,20 +4,19 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class', // Enables manual dark mode toggling via class name
   theme: {
     extend: {
       colors: {
-        cream: {
-          50: '#FAF8F4', // Main background color from your design
-          100: '#F0ECE1', // Card background
-        },
-        navy: {
-          900: '#1B2A4A', // Deep navy text/elements from your design
-          800: '#2A3F6D',
-        },
-        gold: {
-          500: '#C9932B', // Accent gold from your design
-          650: '#B07E20',
+        brand: {
+          navy: '#1B2A4A',
+          gold: '#C9932B',
+          cream: '#FAF8F4',
+          muted: '#667089',
+          cardLight: '#FFFFFF',
+          cardDark: '#111827',
+          borderLight: '#E5E7EB',
+          borderDark: '#1F2937',
         }
       },
     },
