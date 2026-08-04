@@ -7,13 +7,17 @@ export default {
   theme: {
     extend: {
       colors: {
+        cream: {
+          50: '#FAF8F4', // Main background color from your design
+          100: '#F0ECE1', // Card background
+        },
         navy: {
-          900: '#0B132B', // Deep navy background
-          800: '#1C2541', // Card background
+          900: '#1B2A4A', // Deep navy text/elements from your design
+          800: '#2A3F6D',
         },
         gold: {
-          400: '#E0A96D', // Accent gold
-          500: '#C58940',
+          500: '#C9932B', // Accent gold from your design
+          650: '#B07E20',
         }
       },
     },
