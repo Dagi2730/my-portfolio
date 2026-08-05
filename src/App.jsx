@@ -160,9 +160,9 @@ const resumes = [
 // resumeGeneral      -> Dagmawit_Andargachew_VA .pdf
 
 const stats = [
-  { value: "6+", label: "Shipped projects" },
+  { value: "10+", label: "Shipped projects" },
   { value: "3", label: "Concurrent roles, 2025" },
-  { value: "5", label: "Certifications" },
+  { value: "5+", label: "Certifications" },
   { value: "2027", label: "Expected graduation" },
 ];
 
