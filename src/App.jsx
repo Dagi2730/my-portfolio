@@ -1,17 +1,29 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import headshot from './assets/Dagmawit_Headshot.jpg';
-import kifiyaCert from './assets/Dagmawit Andargachew.pdf';
-import googleAICert from './assets/Coursera L814U2LW1T48.pdf';
-import udacityCert from './assets/Udacity.pdf';
-import vaTrainingCert from './assets/virtualA edu.pdf';
-import dataEntryCert from './assets/DA certificate.pdf';
 
-// Matches the exact filenames currently sitting in src/assets.
-// If you rename any of these files on disk, update the string here to match.
-import resumeEngineering from './assets/Dagmawit_Andargachew_AI_AI.pdf';
-import resumeVA from './assets/Dagmawit_Andargachew_CV_Full_Page.pdf';
-import resumeGeneral from './assets/Dagmawit_Andargachew_VA .pdf';
+// ---------------------------------------------------------------------
+// IMPORTANT: these files live in /public/assets, NOT /src/assets.
+// Anything in /public is copied as-is at build time and served as a
+// plain static file — Rollup never has to "resolve" it as a module, so
+// filenames with spaces and case differences between Windows/Linux
+// can't break the build the way they can with a JS import.
+//
+// Move your headshot + PDFs to: public/assets/
+// (create the "assets" folder inside "public" if it doesn't exist yet)
+//
+// If any filename below doesn't match what's actually in that folder,
+// update the string — but the file itself never needs to be renamed.
+// ---------------------------------------------------------------------
+const headshot = '/assets/Dagmawit_Headshot.jpg';
+const kifiyaCert = '/assets/Dagmawit Andargachew.pdf';
+const googleAICert = 'https://coursera.org/verify/L814U2LW1T48'; // external verify link, not a local file
+const udacityCert = '/assets/Udacity.pdf';
+const vaTrainingCert = '/assets/virtualA edu.pdf';
+const dataEntryCert = '/assets/DA certificate.pdf';
+
+const resumeEngineering = '/assets/Dagmawit_Andargachew_AI_AI.pdf';
+const resumeVA = '/assets/Dagmawit_Andargachew_CV_Full_Page.pdf';
+const resumeGeneral = '/assets/Dagmawit_Andargachew_VA .pdf';
 
 // ---------------------------------------------------------------------
 // NOTE ON TYPOGRAPHY
