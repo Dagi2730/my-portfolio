@@ -541,7 +541,7 @@ function App() {
         />
         <div className="flex-1 relative">
           <span className="text-[#C9932B] font-semibold text-xs tracking-widest uppercase bg-[#C9932B]/10 px-3 py-1 rounded-full">
-            SOFTWARE ENGINEER · AI & ML DEVELOPER
+            SOFTWARE ENGINEER · AI & ML DEVELOPER · OPERATIONS & VIRTUAL ASSISTANT
           </span>
           <h1 className={`font-display text-5xl md:text-7xl font-bold mt-6 mb-8 leading-tight tracking-tight ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>
             Dagmawit <br />
