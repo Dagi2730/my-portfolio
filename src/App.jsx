@@ -2,9 +2,42 @@ import React, { useState, useEffect } from 'react';
 import headshot from './assets/Dagmawit_Headshot.jpg';
 import kifiyaCert from './assets/Dagmawit Andargachew.pdf';
 import googleAICert from './assets/Coursera L814U2LW1T48.pdf';
-import udacityCert from './assets/Udacity.PDF';
+import udacityCert from './assets/Udacity.pdf';
 import vaTrainingCert from './assets/virtualA edu.pdf';
 import dataEntryCert from './assets/DA certificate.pdf';
+
+// Project category → icon + gradient. Clean, intentional-looking headers
+// that don't depend on screenshots or stock photos. Swap any of these
+// for a real screenshot later just by replacing <ProjectHeader .../>
+// with an <img src={yourScreenshot} .../> — no other changes needed.
+const categoryStyle = {
+  "AI & Healthcare": { gradient: "from-[#1B2A4A] to-[#0f4c4c]", icon: "heart" },
+  "AI & NLP": { gradient: "from-[#1B2A4A] to-[#2C3E63]", icon: "chat" },
+  "Machine Learning": { gradient: "from-[#1B2A4A] to-[#4a2c1b]", icon: "shield" },
+  "Full Stack": { gradient: "from-[#1B2A4A] to-[#3d2c63]", icon: "globe" },
+  "E-Commerce": { gradient: "from-[#1B2A4A] to-[#63432c]", icon: "cart" },
+  "Data Automation": { gradient: "from-[#1B2A4A] to-[#2c4a63]", icon: "sheet" },
+};
+
+const icons = {
+  heart: <path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 2.5 5 6 5c2 0 3.5 1.2 4 2.5C10.5 6.2 12 5 14 5c3.5 0 5.5 3.5 3.5 7.5C19 16.65 12 21 12 21z" />,
+  chat: <path d="M4 4h16v12H7l-3 3V4z" />,
+  shield: <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z" />,
+  globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9z" /></>,
+  cart: <path d="M3 4h2l2.4 12.4A2 2 0 0 0 9.36 18H18a2 2 0 0 0 1.96-1.6L21 8H6" />,
+  sheet: <><rect x="4" y="3" width="16" height="18" rx="1" /><path d="M4 9h16M4 14h16M9 3v18" /></>,
+};
+
+function ProjectHeader({ category }) {
+  const style = categoryStyle[category] || categoryStyle["Full Stack"];
+  return (
+    <div className={`h-48 overflow-hidden relative bg-gradient-to-br ${style.gradient} flex items-center justify-center`}>
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#C9932B" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className="opacity-90 group-hover:scale-110 transition duration-500">
+        {icons[style.icon]}
+      </svg>
+    </div>
+  );
+}
 
 // Simple certificate icon — replaces the broken <img src="...pdf"> thumbnails.
 // PDFs can't render inside <img> tags, so a consistent icon + "View" link
@@ -215,12 +248,12 @@ function App() {
           </div>
 
           <div className={`p-8 rounded-2xl border transition hover:shadow-md ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
-            <h3 className={`text-xl font-bold mb-4 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Soft Skills & Leadership</h3>
+            <h3 className={`text-xl font-bold mb-4 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Leadership & Coordination</h3>
             <ul className={`space-y-2 text-sm ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
-              <li>• Executive Communication & Reporting</li>
-              <li>• Cross-Functional Team Leadership</li>
-              <li>• Structured Problem Solving</li>
-              <li>• Fast Learning & Adaptability</li>
+              <li>• Senior Secretary, 2,000-student university church community</li>
+              <li>• Technical Coordinator & Youth Lead, Rotaract/Ideeza Club, ASTU</li>
+              <li>• Ran multi-day cold-outreach campaigns for cleaning-services client</li>
+              <li>• Managed two concurrent client accounts (VA + freelance dev) in parallel</li>
             </ul>
           </div>
 
@@ -250,9 +283,7 @@ function App() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <div className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition group hover:shadow-lg ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
-            <div className="h-48 overflow-hidden relative">
-              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Ethio-Vitality AI" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            </div>
+            <ProjectHeader category="AI & Healthcare" />
             <div className="p-6">
               <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">AI & Healthcare</span>
               <h3 className={`text-xl font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Ethio-Vitality AI</h3>
@@ -270,9 +301,7 @@ function App() {
           </div>
 
           <div className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition group hover:shadow-lg ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
-            <div className="h-48 overflow-hidden relative">
-              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="CrediTrust RAG Bot" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            </div>
+            <ProjectHeader category="AI & NLP" />
             <div className="p-6">
               <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">AI & NLP</span>
               <h3 className={`text-xl font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>CrediTrust RAG Bot</h3>
@@ -290,9 +319,7 @@ function App() {
           </div>
 
           <div className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition group hover:shadow-lg ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
-            <div className="h-48 overflow-hidden relative">
-              <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" alt="Adey Fraud Detection" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            </div>
+            <ProjectHeader category="Machine Learning" />
             <div className="p-6">
               <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">Machine Learning</span>
               <h3 className={`text-xl font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Adey Fraud Detection</h3>
@@ -310,9 +337,7 @@ function App() {
           </div>
 
           <div className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition group hover:shadow-lg ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
-            <div className="h-48 overflow-hidden relative">
-              <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=80" alt="Anditours Platform" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            </div>
+            <ProjectHeader category="Full Stack" />
             <div className="p-6">
               <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">Full Stack</span>
               <h3 className={`text-xl font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Anditours Platform</h3>
@@ -330,9 +355,7 @@ function App() {
           </div>
 
           <div className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition group hover:shadow-lg ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
-            <div className="h-48 overflow-hidden relative">
-              <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=600&q=80" alt="Shoppy E-Commerce" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            </div>
+            <ProjectHeader category="E-Commerce" />
             <div className="p-6">
               <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">E-Commerce</span>
               <h3 className={`text-xl font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Shoppy E-Commerce</h3>
@@ -350,9 +373,7 @@ function App() {
           </div>
 
           <div className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition group hover:shadow-lg ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-[#C9932B]' : 'bg-white border-[#E5E7EB] hover:border-[#C9932B]'}`}>
-            <div className="h-48 overflow-hidden relative">
-              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="Automated Inventory Systems" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            </div>
+            <ProjectHeader category="Data Automation" />
             <div className="p-6">
               <span className="text-xs font-semibold text-[#C9932B] uppercase tracking-wider">Data Automation</span>
               <h3 className={`text-xl font-bold mt-1 mb-2 ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Automated Inventory Systems</h3>
@@ -382,6 +403,16 @@ function App() {
         </p>
 
         <div className="space-y-8 max-w-3xl border-l-2 border-[#C9932B]/40 pl-6 ml-2">
+          <div className="relative">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1 gap-1">
+              <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>B.Sc. Software Engineering — Adama Science and Technology University (ASTU)</h3>
+              <span className={`text-xs font-semibold px-3 py-1 rounded-full w-fit ${darkMode ? 'bg-gray-800 text-gray-300' : 'bg-gray-100 text-[#1B2A4A]'}`}>Expected 2027</span>
+            </div>
+            <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-[#667089]'}`}>
+              Final-year standing. Recognized as a WAAW Foundation Scholar. Studies span full-stack development, blockchain, AI search algorithms, and digital forensics.
+            </p>
+          </div>
+
           <div className="relative">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1 gap-1">
               <h3 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-[#1B2A4A]'}`}>Virtual Assistant & Operations — Effortless Help LLC</h3>
