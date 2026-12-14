@@ -1,8 +1,4 @@
-﻿# Paste your copied clipboard directly into index.html (overwriting the old one)
-Get-Clipboard | Set-Content -Path .\index.html -Encoding UTF8
-
-# Check that Git now detects the change, then commit and push
-git status
+﻿Get-Clipboard | Set-Content -Path .\index.html -Encoding UTF8
 git add index.html
-git commit -m "Update to vintage broadsheet portfolio"
+git commit -m "Add complete vintage broadsheet portfolio HTML"
 git push
