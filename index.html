@@ -1,4 +1,2467 @@
-﻿Get-Clipboard | Set-Content -Path .\index.html -Encoding UTF8
-git add index.html
-git commit -m "Add complete vintage broadsheet portfolio HTML"
-git push
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dagmawit (Daisy) Andargachew — AI Operations &amp; Technical Virtual Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET (100% Self-Contained, Zero CDN Dependencies)
+       ========================================================================== */
+    :root {
+      --parchment-50: #FAF6EC;
+      --parchment-100: #F3EBD8;
+      --parchment-200: #E8DCC0;
+      --parchment-300: #D7C59E;
+      --sepia-900: #231C16;
+      --sepia-800: #3D3127;
+      --sepia-700: #59493B;
+      --sepia-500: #85705D;
+      --brass-700: #8A5A19;
+      --brass-500: #B47B2B;
+      --brass-300: #D9AC63;
+      --crimson-700: #6E1E15;
+      --crimson-600: #8F2D22;
+      --forest-700: #244736;
+
+      --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-serif: 'Lora', Georgia, serif;
+      --font-mono: 'Courier Prime', 'Courier New', monospace;
+      --font-stamp: 'Special Elite', 'Courier New', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+      padding-top: 70px;
+      font-family: var(--font-serif);
+      color: var(--sepia-900);
+      background-color: var(--parchment-100);
+      background-image:
+        radial-gradient(rgba(35, 28, 22, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(180, 123, 43, 0.05) 1px, transparent 0),
+        linear-gradient(180deg, #F6EFE0 0%, #EFE5CE 50%, #E8DCC0 100%);
+      background-size: 26px 26px, 37px 37px, 100% 100%;
+      background-position: 0 0, 13px 17px, 0 0;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: var(--crimson-600);
+      color: var(--parchment-50);
+    }
+
+    /* Critical Guardrail: Explicit default SVG containment so no vector ever blows up */
+    svg {
+      display: block;
+      max-width: 100%;
+      flex-shrink: 0;
+    }
+
+    /* Subtle Aged Paper Vignette & Grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      box-shadow: inset 0 0 85px rgba(61, 49, 39, 0.16);
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(35, 28, 22, 0.015) 0px,
+        rgba(35, 28, 22, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    /* ==========================================================================
+       2. LAYOUT CONTAINERS & EDITORIAL BORDERS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: clamp(16px, 4vw, 32px);
+      padding-right: clamp(16px, 4vw, 32px);
+    }
+
+    .section-block {
+      padding-top: clamp(52px, 7vw, 88px);
+      padding-bottom: clamp(52px, 7vw, 88px);
+    }
+
+    .double-rule-box {
+      border: 2px solid var(--sepia-900);
+      box-shadow: 0 0 0 3px var(--parchment-100), 0 0 0 4.5px var(--sepia-900), 6px 6px 0px rgba(35, 28, 22, 0.16);
+      background-color: var(--parchment-50);
+    }
+
+    .double-rule-subtle {
+      border: 1.5px solid var(--sepia-900);
+      box-shadow: inset 0 0 0 3px var(--parchment-50), inset 0 0 0 4px rgba(35, 28, 22, 0.25);
+    }
+
+    .vintage-card {
+      background-color: var(--parchment-50);
+      border: 1.5px solid var(--sepia-900);
+      box-shadow: 4px 4px 0px rgba(35, 28, 22, 0.16);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background-color 0.24s ease;
+    }
+
+    .vintage-card:hover {
+      background-color: #FDFBF5;
+      transform: translate(-2px, -3px);
+      box-shadow: 7px 7px 0px rgba(35, 28, 22, 0.24);
+    }
+
+    /* ==========================================================================
+       3. BUTTONS & INTERACTIVE LINKS
+       ========================================================================== */
+    .stamp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: 2px solid var(--sepia-900);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--sepia-900);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .stamp-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--sepia-900);
+    }
+
+    .stamp-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--sepia-900);
+    }
+
+    .btn-ink {
+      background-color: var(--sepia-900);
+      color: var(--parchment-50);
+    }
+
+    .btn-ink:hover {
+      background-color: var(--sepia-800);
+    }
+
+    .btn-crimson {
+      background-color: var(--crimson-600);
+      color: var(--parchment-50);
+    }
+
+    .btn-crimson:hover {
+      background-color: var(--crimson-700);
+    }
+
+    .btn-brass {
+      background-color: var(--brass-500);
+      color: var(--sepia-900);
+    }
+
+    .btn-brass:hover {
+      background-color: var(--brass-300);
+    }
+
+    .btn-paper {
+      background-color: var(--parchment-200);
+      color: var(--sepia-900);
+    }
+
+    .btn-paper:hover {
+      background-color: var(--parchment-300);
+    }
+
+    .ink-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      color: var(--sepia-900);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .ink-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--crimson-600);
+      transition: width 0.25s ease;
+    }
+
+    .ink-link:hover {
+      color: var(--crimson-600);
+    }
+
+    .ink-link:hover::after {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       4. NAVIGATION BAR (Fixed Top Viewport Pin, Single-Line Desktop, Mobile Drawer)
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(243, 235, 216, 0.97);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--sepia-900);
+      box-shadow: 0 3px 12px rgba(35, 28, 22, 0.12);
+    }
+
+    .navbar-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      color: var(--sepia-900);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      transition: color 0.2s ease;
+    }
+
+    .brand-link:hover {
+      color: var(--crimson-600);
+    }
+
+    .brand-link span {
+      font-style: normal;
+      font-weight: 900;
+      color: var(--crimson-600);
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-desktop {
+        display: flex;
+      }
+      .mobile-toggle-btn {
+        display: none !important;
+      }
+    }
+
+    .nav-cta-sm {
+      min-height: 38px;
+      padding: 8px 16px;
+      font-size: 0.76rem;
+    }
+
+    .mobile-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      border: 2px solid var(--sepia-900);
+      background-color: var(--parchment-50);
+      color: var(--sepia-900);
+      box-shadow: 2px 2px 0px var(--sepia-900);
+      cursor: pointer;
+    }
+
+    .mobile-toggle-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .mobile-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      background-color: var(--parchment-50);
+      border-top: 0 solid var(--sepia-900);
+      transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .mobile-drawer.is-open {
+      max-height: 320px;
+      opacity: 1;
+      border-top-width: 2px;
+    }
+
+    .mobile-drawer-inner {
+      padding-top: 14px;
+      padding-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-drawer-link {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 6px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sepia-900);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(35, 28, 22, 0.14);
+    }
+
+    .mobile-drawer-link:hover {
+      color: var(--crimson-600);
+    }
+
+    /* ==========================================================================
+       5. HERO BROADSHEET & BOUNDED WAX-SEAL MEDALLION
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      padding-top: clamp(28px, 4.5vw, 52px);
+      padding-bottom: clamp(44px, 6vw, 76px);
+      overflow: hidden;
+    }
+
+    .hero-card {
+      padding: clamp(22px, 4.5vw, 48px);
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 880px) {
+      .hero-grid {
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 36px;
+      }
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      background-color: var(--parchment-200);
+      border: 1px solid var(--sepia-900);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--sepia-900);
+      margin-bottom: 18px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--crimson-600);
+      flex-shrink: 0;
+    }
+
+    .role-kicker {
+      font-family: var(--font-stamp);
+      font-size: clamp(0.92rem, 1.8vw, 1.08rem);
+      color: var(--crimson-600);
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2rem, 4.8vw, 3.45rem);
+      line-height: 1.12;
+      color: var(--sepia-900);
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      font-style: italic;
+      color: var(--crimson-600);
+      text-decoration: underline;
+      text-decoration-color: var(--brass-500);
+      text-decoration-thickness: 4px;
+      text-underline-offset: 5px;
+    }
+
+    .hero-lead {
+      font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+      color: var(--sepia-700);
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    @media (max-width: 479px) {
+      .hero-actions {
+        flex-direction: column;
+      }
+      .hero-actions .stamp-btn {
+        width: 100%;
+      }
+    }
+
+    /* Framed Rotating Wax Seal Medallion — Strictly Bounded */
+    .medallion-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .medallion-box {
+      width: 230px;
+      height: 230px;
+      border-radius: 14px;
+      background-color: var(--parchment-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .medallion-box {
+        width: 256px;
+        height: 256px;
+      }
+    }
+
+    .seal-stage {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seal-svg {
+      width: 196px;
+      height: 196px;
+      animation: slowSpin 38s linear infinite;
+    }
+
+    .wax-core {
+      position: absolute;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background-color: var(--crimson-600);
+      border: 4px solid var(--sepia-900);
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.45), 4px 4px 0px var(--sepia-900);
+      color: var(--parchment-50);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .wax-core-top {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass-300);
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .wax-core-mid {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 1.08;
+    }
+
+    .wax-core-bot {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-top: 5px;
+      color: var(--brass-300);
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==========================================================================
+       6. CONTINUOUS TELEGRAPH TOOL TICKER
+       ========================================================================== */
+    .ticker-wrap {
+      background-color: var(--sepia-900);
+      color: var(--parchment-100);
+      border-top: 2px solid var(--sepia-900);
+      border-bottom: 2px solid var(--sepia-900);
+      padding: 13px 0;
+      overflow: hidden;
+    }
+
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: tickerScroll 55s linear infinite;
+    }
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-right: 28px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .ticker-dot {
+      color: var(--brass-300);
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       7. SECTION HEADERS & 3-COLUMN CAPABILITIES ("WHAT I DO")
+       ========================================================================== */
+    .section-header {
+      border-bottom: 2px solid var(--sepia-900);
+      padding-bottom: 18px;
+      margin-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .section-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+      line-height: 1.15;
+      color: var(--sepia-900);
+    }
+
+    .section-subtitle {
+      color: var(--sepia-700);
+      font-size: 0.95rem;
+      max-width: 460px;
+    }
+
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 680px) {
+      .capabilities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .capabilities-grid > .cap-card:last-child {
+        grid-column: span 2;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .capabilities-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px;
+      }
+      .capabilities-grid > .cap-card:last-child {
+        grid-column: auto;
+      }
+    }
+
+    .cap-card {
+      border-radius: 10px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .cap-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(35, 28, 22, 0.2);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cap-num {
+      font-family: var(--font-stamp);
+      font-size: 1rem;
+      color: var(--crimson-600);
+    }
+
+    .cap-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--sepia-900);
+      background-color: var(--parchment-200);
+    }
+
+    .cap-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.32rem;
+      margin-bottom: 10px;
+      color: var(--sepia-900);
+    }
+
+    .cap-desc {
+      font-size: 0.92rem;
+      color: var(--sepia-700);
+      margin-bottom: 20px;
+    }
+
+    .cap-list {
+      list-style: none;
+      border-top: 1px dashed rgba(35, 28, 22, 0.4);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--sepia-900);
+    }
+
+    .cap-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .cap-bullet {
+      color: var(--crimson-600);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       8. INTERACTIVE SWITCHBOARD ("HOW I AUTOMATE")
+       ========================================================================== */
+    .band-parchment {
+      background-color: rgba(232, 220, 192, 0.65);
+      border-top: 2px solid var(--sepia-900);
+      border-bottom: 2px solid var(--sepia-900);
+    }
+
+    .automate-header {
+      margin-bottom: 32px;
+    }
+
+    .switchboard-box {
+      padding: clamp(20px, 4vw, 36px);
+    }
+
+    .wf-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 22px;
+      margin-bottom: 26px;
+      border-bottom: 2px dashed rgba(35, 28, 22, 0.3);
+    }
+
+    .wf-tab {
+      background-color: var(--parchment-100);
+      color: var(--sepia-900);
+      font-size: 0.78rem;
+      padding: 10px 16px;
+    }
+
+    .wf-tab:hover {
+      background-color: rgba(217, 172, 99, 0.45);
+    }
+
+    .wf-tab.active {
+      background-color: var(--sepia-900);
+      color: var(--parchment-50);
+    }
+
+    /* Archival Manual Page-Turn Stage for #wf-display */
+    .manual-book-stage {
+      perspective: 1400px;
+      position: relative;
+    }
+
+    .manual-page-sheet {
+      position: relative;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, box-shadow 0.24s ease;
+      border-radius: 10px;
+    }
+
+    /* Subtle left-edge spine crease on tablet/desktop */
+    @media (min-width: 640px) {
+      .manual-page-sheet {
+        padding: 16px 16px 16px 22px;
+        background: linear-gradient(
+          90deg,
+          rgba(35, 28, 22, 0.085) 0px,
+          rgba(180, 123, 43, 0.06) 10px,
+          rgba(250, 246, 236, 0.55) 24px,
+          rgba(250, 246, 236, 0.35) 100%
+        );
+        border: 1px solid rgba(35, 28, 22, 0.22);
+        box-shadow: inset 6px 0 12px rgba(35, 28, 22, 0.08);
+      }
+
+      /* Outgoing page lifting off the left spine */
+      .manual-page-sheet.page-turn-out {
+        opacity: 0;
+        transform: rotateY(-14deg) scale(0.985);
+        box-shadow: -8px 10px 24px rgba(35, 28, 22, 0.18), inset 10px 0 18px rgba(35, 28, 22, 0.14);
+      }
+
+      /* Incoming page poised before sweeping flat */
+      .manual-page-sheet.page-turn-in-start {
+        transition: none !important;
+        opacity: 0;
+        transform: rotateY(16deg) scale(0.985);
+        box-shadow: 10px 12px 26px rgba(35, 28, 22, 0.18), inset 10px 0 18px rgba(180, 123, 43, 0.14);
+      }
+    }
+
+    /* Clean subtle opacity/translate fade on narrow mobile screens (< 640px) */
+    @media (max-width: 639px) {
+      .manual-page-sheet.page-turn-out {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      .manual-page-sheet.page-turn-in-start {
+        transition: none !important;
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+    }
+
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 640px) {
+      .pipeline-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .pipeline-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 26px;
+      }
+    }
+
+    .station-node {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .station-card {
+      height: 100%;
+      background-color: var(--parchment-100);
+      border: 1.5px solid var(--sepia-900);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 3px 3px 0px rgba(35, 28, 22, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .station-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(35, 28, 22, 0.25);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .station-step {
+      font-family: var(--font-stamp);
+      font-size: 0.74rem;
+      color: var(--crimson-600);
+    }
+
+    .station-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--sepia-900);
+      color: var(--parchment-50);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .station-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--sepia-900);
+      margin-bottom: 8px;
+    }
+
+    .station-desc {
+      font-size: 0.86rem;
+      color: var(--sepia-700);
+      line-height: 1.55;
+    }
+
+    /* Mobile-only vertical connector between stacked stations */
+    .station-connector-v {
+      width: 2px;
+      height: 18px;
+      margin: 8px auto 0;
+      background: repeating-linear-gradient(180deg, #231C16 0, #231C16 4px, transparent 4px, transparent 8px);
+    }
+
+    @media (min-width: 640px) {
+      .station-connector-v {
+        display: none;
+      }
+    }
+
+    /* Laptop+ horizontal brass conduit between 4 stations */
+    @media (min-width: 1024px) {
+      .station-node::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: -26px;
+        width: 26px;
+        height: 2px;
+        transform: translateY(-50%);
+        background: repeating-linear-gradient(90deg, #231C16 0, #231C16 4px, transparent 4px, transparent 8px);
+        z-index: 10;
+      }
+      .station-node::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: -17px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--brass-500);
+        border: 1.5px solid var(--sepia-900);
+        transform: translateY(-50%);
+        z-index: 20;
+      }
+      .station-node:last-child::after,
+      .station-node:last-child::before {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       9. SELECTED BUILDS & FILTER BAR
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      background-color: var(--parchment-50);
+      color: var(--sepia-900);
+      font-size: 0.76rem;
+      padding: 8px 15px;
+      min-height: 40px;
+    }
+
+    .filter-btn:hover {
+      background-color: var(--parchment-200);
+    }
+
+    .filter-btn.active {
+      background-color: var(--crimson-600);
+      color: var(--parchment-50);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+    }
+
+    .project-card {
+      border-radius: 10px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .project-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(35, 28, 22, 0.2);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .file-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sepia-500);
+    }
+
+    .stamp-tag {
+      font-family: var(--font-stamp);
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--sepia-900);
+      flex-shrink: 0;
+    }
+
+    .tag-crimson { background-color: var(--crimson-600); color: var(--parchment-50); }
+    .tag-brass { background-color: var(--brass-300); color: var(--sepia-900); }
+    .tag-forest { background-color: var(--forest-700); color: var(--parchment-50); }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.32rem;
+      color: var(--sepia-900);
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--sepia-700);
+      margin-bottom: 20px;
+    }
+
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tech-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background-color: var(--parchment-200);
+      border: 1px solid rgba(35, 28, 22, 0.35);
+      color: var(--sepia-900);
+    }
+
+    .project-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 2px solid var(--sepia-900);
+    }
+
+    .ext-link {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--sepia-700);
+      text-decoration: underline;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .ext-link:hover {
+      color: var(--sepia-900);
+    }
+
+    /* ==========================================================================
+       10. CONTACT CTA & CLEAN FOOTER
+       ========================================================================== */
+    .credentials-strip {
+      background-color: var(--parchment-50);
+      border-bottom: 2px solid var(--sepia-900);
+      padding: 24px 0;
+    }
+
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .credentials-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .cred-item {
+      border: 1.5px solid var(--sepia-900);
+      background-color: var(--parchment-100);
+      border-radius: 8px;
+      padding: 14px 16px;
+      box-shadow: 3px 3px 0px rgba(35, 28, 22, 0.14);
+    }
+
+    .cred-kicker {
+      font-family: var(--font-stamp);
+      font-size: 0.72rem;
+      color: var(--crimson-600);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .cred-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--sepia-900);
+      margin-bottom: 4px;
+    }
+
+    .cred-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--sepia-700);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    /* Full-Stack Archive Collapsible Section */
+    .archive-toggle-wrap {
+      margin-top: 32px;
+      text-align: center;
+    }
+
+    .archive-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      margin-top: 0;
+      transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, margin-top 0.3s ease;
+    }
+
+    .archive-drawer.is-open {
+      max-height: 1400px;
+      opacity: 1;
+      margin-top: 28px;
+    }
+
+    /* Recommendation Dispatch Section */
+    .endorsement-card {
+      padding: clamp(24px, 4.5vw, 44px);
+      position: relative;
+    }
+
+    .endorsement-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1.5px solid var(--sepia-900);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .endorsement-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+      line-height: 1.72;
+      color: var(--sepia-900);
+      border-left: 3.5px solid var(--crimson-600);
+      padding-left: 18px;
+      margin-bottom: 22px;
+    }
+
+    .endorsement-author-box {
+      background-color: var(--parchment-100);
+      border: 1px solid var(--sepia-900);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    .endorsement-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.12rem;
+      color: var(--sepia-900);
+      margin-bottom: 3px;
+    }
+
+    .endorsement-role {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--sepia-700);
+      margin-bottom: 6px;
+    }
+
+    .endorsement-context {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--crimson-600);
+    }
+
+    /* How Working Together Works 3-Step Strip */
+    .onboarding-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 768px) {
+      .onboarding-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .onboard-step {
+      background-color: var(--parchment-50);
+      border: 1.5px solid var(--sepia-900);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 3px 3px 0px rgba(35, 28, 22, 0.15);
+    }
+
+    .onboard-step-tag {
+      font-family: var(--font-stamp);
+      font-size: 0.74rem;
+      color: var(--crimson-600);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .onboard-step-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--sepia-900);
+      margin-bottom: 6px;
+    }
+
+    .onboard-step-desc {
+      font-size: 0.88rem;
+      color: var(--sepia-700);
+      line-height: 1.55;
+    }
+
+    .cta-box {
+      padding: clamp(28px, 5vw, 52px);
+      text-align: center;
+    }
+
+    .cta-desc {
+      color: var(--sepia-700);
+      max-width: 560px;
+      margin: 14px auto 28px;
+      font-size: 1rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .cta-actions {
+        flex-direction: column;
+      }
+      .cta-actions .stamp-btn {
+        width: 100%;
+      }
+    }
+
+    .site-footer {
+      border-top: 2px solid var(--sepia-900);
+      background-color: var(--parchment-200);
+      padding: 28px 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--sepia-800);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       11. MODALS (Viewport-Safe, Self-Contained, Above Fixed Navbar)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background-color: rgba(35, 28, 22, 0.75);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: clamp(20px, 4vw, 32px);
+      position: relative;
+      transform: translateY(16px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .modal-backdrop.is-open .modal-sheet {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      min-height: 38px;
+      padding: 0;
+      background-color: var(--parchment-200);
+      color: var(--sepia-900);
+    }
+
+    .modal-kicker {
+      font-family: var(--font-stamp);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--crimson-600);
+      display: block;
+      margin-bottom: 4px;
+      padding-right: 42px;
+    }
+
+    .modal-heading {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+      color: var(--sepia-900);
+      border-bottom: 2px solid var(--sepia-900);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      padding-right: 42px;
+    }
+
+    .dossier-block {
+      padding: 14px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--sepia-900);
+      background-color: var(--parchment-100);
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .dossier-block.alt {
+      background-color: var(--parchment-200);
+    }
+
+    .dossier-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      margin-top: 18px;
+      border-top: 2px solid var(--sepia-900);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 2px solid var(--sepia-900);
+      background-color: var(--parchment-100);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--sepia-900);
+    }
+
+    .form-control.dashed {
+      background-color: var(--parchment-200);
+      border-style: dashed;
+      line-height: 1.5;
+    }
+
+    .copy-feedback {
+      display: none;
+      text-align: center;
+      font-family: var(--font-stamp);
+      font-size: 0.76rem;
+      color: var(--forest-700);
+      margin-top: 12px;
+    }
+
+    .copy-feedback.is-visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       12. SCROLL & ENTRANCE ANIMATIONS (Respects Reduced Motion)
+       ========================================================================== */
+    .reveal-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .seal-svg,
+      .ticker-track {
+        animation: none !important;
+      }
+      .reveal-scroll,
+      .vintage-card,
+      .stamp-btn,
+      .modal-backdrop,
+      .modal-sheet,
+      .mobile-drawer,
+      .archive-drawer,
+      .manual-page-sheet {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Clean Sticky Editorial Navigation -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand-link">
+        Daisy <span>Andargachew</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="nav-desktop">
+        <a href="#services" class="ink-link">What I Do</a>
+        <a href="#workflows" class="ink-link">How I Automate</a>
+        <a href="#work" class="ink-link">Selected Builds</a>
+        <a href="#contact" class="stamp-btn btn-crimson nav-cta-sm">Work With Me</a>
+      </div>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button id="mobile-menu-btn" class="mobile-toggle-btn" aria-expanded="false" aria-label="Toggle Menu">
+        <svg id="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg id="menu-icon-close" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Slide-Down Drawer -->
+    <div id="mobile-menu" class="mobile-drawer">
+      <div class="container mobile-drawer-inner">
+        <a href="#services" onclick="closeMobileMenu()" class="mobile-drawer-link">What I Do</a>
+        <a href="#workflows" onclick="closeMobileMenu()" class="mobile-drawer-link">How I Automate</a>
+        <a href="#work" onclick="closeMobileMenu()" class="mobile-drawer-link">Selected Builds</a>
+        <div style="padding-top: 10px;">
+          <a href="#contact" onclick="closeMobileMenu()" class="stamp-btn btn-crimson" style="width: 100%;">Work With Me</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Broadsheet Front Page -->
+  <header class="hero-section">
+    <div class="container">
+      <div class="double-rule-box hero-card">
+        <div class="hero-grid">
+          <!-- Main Broadsheet Copy -->
+          <div>
+            <div class="status-badge">
+              <span class="status-dot"></span>
+              <span>Taking New Clients · US Business Hours</span>
+            </div>
+
+            <div class="role-kicker">
+              Software Engineer &amp; Technical Virtual Assistant
+            </div>
+
+            <h1 class="hero-title">
+              Admin, CRM &amp; AI Automation, <span>Handled.</span>
+            </h1>
+
+            <p class="hero-lead">
+              I’m a Software Engineer and Technical Virtual Assistant helping founders and small teams eliminate manual busywork—combining dependable daily operations with multi-CRM systems and custom AI agents.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#work" class="stamp-btn btn-ink">View Selected Builds ↓</a>
+              <button onclick="openInquiryModal()" class="stamp-btn btn-brass">Draft a Quick Brief</button>
+            </div>
+          </div>
+
+          <!-- Framed Rotating Wax-Seal Medallion -->
+          <div class="medallion-wrapper">
+            <div class="medallion-box double-rule-subtle">
+              <div class="seal-stage">
+                <svg class="seal-svg" width="196" height="196" viewBox="0 0 200 200">
+                  <defs>
+                    <path id="sealCircle" d="M 100, 100 m -74, 0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0" />
+                  </defs>
+                  <circle cx="100" cy="100" r="92" fill="none" stroke="#231C16" stroke-width="2" stroke-dasharray="4 3"/>
+                  <circle cx="100" cy="100" r="56" fill="none" stroke="#B47B2B" stroke-width="1.5"/>
+                  <text fill="#231C16" font-size="10" font-family="Courier Prime, monospace" font-weight="bold" letter-spacing="1.3">
+                    <textPath href="#sealCircle" startOffset="0%">
+                      AI OPERATIONS • MULTI-CRM • TECHNICAL VA •
+                    </textPath>
+                  </text>
+                </svg>
+
+                <div class="wax-core">
+                  <span class="wax-core-top">Available</span>
+                  <span class="wax-core-mid">US<br>Hours</span>
+                  <span class="wax-core-bot">Remote</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Continuous Telegraph Ticker Tape -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>HUBSPOT CERTIFIED</span><span class="ticker-dot">✦</span>
+        <span>GOHIGHLEVEL</span><span class="ticker-dot">✦</span>
+        <span>BOLDTRAIL</span><span class="ticker-dot">✦</span>
+        <span>INSTANTLY.AI</span><span class="ticker-dot">✦</span>
+        <span>AI AGENTS &amp; RAG</span><span class="ticker-dot">✦</span>
+        <span>LEAD ENRICHMENT</span><span class="ticker-dot">✦</span>
+        <span>APPOINTMENT SETTING</span><span class="ticker-dot">✦</span>
+        <span>SOP DOCUMENTATION</span><span class="ticker-dot">✦</span>
+        <span>WORKFLOW AUTOMATION</span><span class="ticker-dot">✦</span>
+        <span>PYTHON &amp; FASTAPI</span><span class="ticker-dot">✦</span>
+        <span>US BUSINESS HOURS</span><span class="ticker-dot">✦</span>
+      </div>
+      <div class="ticker-group" aria-hidden="true">
+        <span>HUBSPOT CERTIFIED</span><span class="ticker-dot">✦</span>
+        <span>GOHIGHLEVEL</span><span class="ticker-dot">✦</span>
+        <span>BOLDTRAIL</span><span class="ticker-dot">✦</span>
+        <span>INSTANTLY.AI</span><span class="ticker-dot">✦</span>
+        <span>AI AGENTS &amp; RAG</span><span class="ticker-dot">✦</span>
+        <span>LEAD ENRICHMENT</span><span class="ticker-dot">✦</span>
+        <span>APPOINTMENT SETTING</span><span class="ticker-dot">✦</span>
+        <span>SOP DOCUMENTATION</span><span class="ticker-dot">✦</span>
+        <span>WORKFLOW AUTOMATION</span><span class="ticker-dot">✦</span>
+        <span>PYTHON &amp; FASTAPI</span><span class="ticker-dot">✦</span>
+        <span>US BUSINESS HOURS</span><span class="ticker-dot">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verified Credentials & Core Stack Strip -->
+  <div class="credentials-strip">
+    <div class="container">
+      <div class="credentials-grid">
+        <div class="cred-item">
+          <span class="cred-kicker">Engineering Foundation</span>
+          <div class="cred-title">B.Sc. Software Engineering Track</div>
+          <div class="cred-meta">Adama Science &amp; Technology University · Custom AI Agents &amp; Python Automation</div>
+        </div>
+        <div class="cred-item">
+          <span class="cred-kicker">Verified Credential</span>
+          <div class="cred-title">HubSpot Academy Digital Marketing Certified</div>
+          <div class="cred-meta">
+            <a href="https://app.hubspot.com/academy/achievements/455ad63c019343c9b8fe9dc71f48ccaa" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Score: 58/60 · Dec 2026 ↗</a>
+          </div>
+        </div>
+        <div class="cred-item">
+          <span class="cred-kicker">Core Operations Stack</span>
+          <div class="cred-title">Multi-CRM &amp; Outbound Systems</div>
+          <div class="cred-meta">GoHighLevel · HubSpot · BoldTrail · Instantly.ai · Acuity Scheduling</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section I: What I Do -->
+  <section id="services" class="section-block">
+    <div class="container">
+      <div class="reveal-scroll section-header">
+        <h2 class="section-title">What I Do</h2>
+        <p class="section-subtitle">
+          Combining dependable daily operations with multi-CRM systems and custom AI agents.
+        </p>
+      </div>
+
+      <div class="capabilities-grid">
+        <!-- Card 1 -->
+        <div class="reveal-scroll vintage-card cap-card">
+          <div>
+            <div class="cap-card-top">
+              <span class="cap-num">01</span>
+              <span class="cap-badge">CRM &amp; OPS</span>
+            </div>
+            <h3 class="cap-title">CRM &amp; Sales Operations</h3>
+            <p class="cap-desc">
+              Clean pipelines, accurate contact ledgers, and automated follow-ups configured across your sales stack.
+            </p>
+          </div>
+          <ul class="cap-list">
+            <li><span class="cap-bullet">✦</span><span>GoHighLevel, HubSpot &amp; BoldTrail builds</span></li>
+            <li><span class="cap-bullet">✦</span><span>Database audits, cleanup &amp; migrations</span></li>
+            <li><span class="cap-bullet">✦</span><span>Cold email domains &amp; lead-routing rules</span></li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="reveal-scroll vintage-card cap-card">
+          <div>
+            <div class="cap-card-top">
+              <span class="cap-num" style="color: var(--brass-700);">02</span>
+              <span class="cap-badge" style="background-color: rgba(217, 172, 99, 0.4);">AI SYSTEMS</span>
+            </div>
+            <h3 class="cap-title">AI Agents &amp; Automation</h3>
+            <p class="cap-desc">
+              Custom AI tools and API workflows built to replace repetitive manual prospecting and research.
+            </p>
+          </div>
+          <ul class="cap-list">
+            <li><span class="cap-bullet" style="color: var(--brass-700);">✦</span><span>AI lead enrichment &amp; outreach agents</span></li>
+            <li><span class="cap-bullet" style="color: var(--brass-700);">✦</span><span>Knowledge-base RAG bots &amp; SOP helpers</span></li>
+            <li><span class="cap-bullet" style="color: var(--brass-700);">✦</span><span>Custom Python/FastAPI &amp; webhook bridges</span></li>
+          </ul>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="reveal-scroll vintage-card cap-card">
+          <div>
+            <div class="cap-card-top">
+              <span class="cap-num" style="color: var(--forest-700);">03</span>
+              <span class="cap-badge">EXECUTION</span>
+            </div>
+            <h3 class="cap-title">Technical Virtual Assistance</h3>
+            <p class="cap-desc">
+              Dependable day-to-day execution overlapping US business hours so nothing slips through the cracks.
+            </p>
+          </div>
+          <ul class="cap-list">
+            <li><span class="cap-bullet" style="color: var(--forest-700);">✦</span><span>Inbox triage, scheduling &amp; onboarding</span></li>
+            <li><span class="cap-bullet" style="color: var(--forest-700);">✦</span><span>SOP documentation &amp; workspace hygiene</span></li>
+            <li><span class="cap-bullet" style="color: var(--forest-700);">✦</span><span>Candidate screening &amp; recurring reports</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section II: How I Automate -->
+  <section id="workflows" class="section-block band-parchment">
+    <div class="container">
+      <div class="reveal-scroll automate-header">
+        <div>
+          <h2 class="section-title" style="margin-bottom: 8px;">How I Automate</h2>
+          <p class="section-subtitle" style="max-width: 560px;">
+            Select a workflow below to inspect how data flows between your CRM, AI agents, and daily operations.
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal-scroll double-rule-box switchboard-box">
+        <div class="wf-tabs" role="tablist">
+          <button onclick="switchWorkflow('leadgen', this)" class="wf-tab stamp-btn active">
+            [01] AI Prospecting &amp; Outreach
+          </button>
+          <button onclick="switchWorkflow('crm', this)" class="wf-tab stamp-btn">
+            [02] Multi-CRM Audit &amp; Sync
+          </button>
+          <button onclick="switchWorkflow('ops', this)" class="wf-tab stamp-btn">
+            [03] Client Onboarding Pipeline
+          </button>
+        </div>
+
+        <div class="manual-book-stage">
+          <div id="wf-display" class="pipeline-grid manual-page-sheet">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section III: Selected Builds -->
+  <section id="work" class="section-block">
+    <div class="container">
+      <div class="reveal-scroll section-header">
+        <div>
+          <h2 class="section-title">Selected Builds</h2>
+          <p class="section-subtitle" style="margin-top: 6px;">
+            Operational systems, multi-CRM architectures, and custom AI agents engineered for real workflows.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <button onclick="filterProjects('all', this)" class="filter-btn stamp-btn active">All</button>
+          <button onclick="filterProjects('ai', this)" class="filter-btn stamp-btn">AI Agents</button>
+          <button onclick="filterProjects('crm', this)" class="filter-btn stamp-btn">CRM &amp; Ops</button>
+        </div>
+      </div>
+
+      <div id="project-grid" class="projects-grid">
+        <!-- File No. 01 -->
+        <article class="reveal-scroll project-card vintage-card" data-category="ai">
+          <div>
+            <div class="project-meta-top">
+              <span class="file-label">FILE NO. 01 · AI AGENT</span>
+              <span class="stamp-tag tag-crimson">LIVE SYSTEM</span>
+            </div>
+            <h3 class="project-title">LeadGen AI — Autonomous Prospecting Agent</h3>
+            <p class="project-desc">
+              Multi-workspace B2B prospecting tool built to automate lead discovery by niche and location, analyze company websites, and draft tailored cold outreach sequences.
+            </p>
+            <div class="tech-pills">
+              <span class="tech-pill">FastAPI</span>
+              <span class="tech-pill">React</span>
+              <span class="tech-pill">LLM Enrichment</span>
+              <span class="tech-pill">CSV / CRM Export</span>
+            </div>
+          </div>
+
+          <div class="project-footer">
+            <button onclick="openCaseStudy('leadgen')" class="ink-link">Inspect Architecture →</button>
+            <a href="https://github.com/Dagi2730" target="_blank" rel="noopener noreferrer" class="ext-link">GitHub Repo ↗</a>
+          </div>
+        </article>
+
+        <!-- File No. 02 -->
+        <article class="reveal-scroll project-card vintage-card" data-category="crm">
+          <div>
+            <div class="project-meta-top">
+              <span class="file-label">FILE NO. 02 · MULTI-CRM OPS</span>
+              <span class="stamp-tag tag-brass">CLIENT STACK</span>
+            </div>
+            <h3 class="project-title">Multi-CRM Pipeline &amp; Outbound Infrastructure</h3>
+            <p class="project-desc">
+              Audited, cleaned, and standardized multi-stage pipelines across GoHighLevel, BoldTrail, and HubSpot—paired with warmed Google Workspace &amp; Instantly.ai domains.
+            </p>
+            <div class="tech-pills">
+              <span class="tech-pill">GoHighLevel</span>
+              <span class="tech-pill">BoldTrail</span>
+              <span class="tech-pill">HubSpot</span>
+              <span class="tech-pill">Instantly.ai</span>
+            </div>
+          </div>
+
+          <div class="project-footer">
+            <button onclick="openCaseStudy('crm')" class="ink-link">Inspect Architecture →</button>
+            <button onclick="openInquiryModal('CRM Audit & Pipeline Cleanup (GoHighLevel / HubSpot / BoldTrail)')" class="ext-link">Request Audit →</button>
+          </div>
+        </article>
+
+        <!-- File No. 03 -->
+        <article class="reveal-scroll project-card vintage-card" data-category="ai crm">
+          <div>
+            <div class="project-meta-top">
+              <span class="file-label">FILE NO. 03 · AI CONCIERGE</span>
+              <span class="stamp-tag tag-forest">RAG + BOOKING</span>
+            </div>
+            <h3 class="project-title">Multi-Intent AI Customer &amp; Lead Concierge</h3>
+            <p class="project-desc">
+              Automated inbound inquiry handler combining knowledge-base RAG retrieval, intent routing, and direct calendar appointment booking into CRM pipelines.
+            </p>
+            <div class="tech-pills">
+              <span class="tech-pill">RAG Knowledge Base</span>
+              <span class="tech-pill">Intent Routing</span>
+              <span class="tech-pill">Calendar Sync</span>
+            </div>
+          </div>
+
+          <div class="project-footer">
+            <button onclick="openCaseStudy('concierge')" class="ink-link">Inspect Architecture →</button>
+            <button onclick="openInquiryModal('AI Customer Concierge & Automated Inquiry Routing')" class="ext-link">Request Setup →</button>
+          </div>
+        </article>
+
+        <!-- File No. 04 -->
+        <article class="reveal-scroll project-card vintage-card" data-category="ai crm">
+          <div>
+            <div class="project-meta-top">
+              <span class="file-label">FILE NO. 04 · AUTOMATION</span>
+              <span class="stamp-tag tag-crimson">ZERO CSV COPY</span>
+            </div>
+            <h3 class="project-title">Automated Outbound &amp; Follow-Up Engine</h3>
+            <p class="project-desc">
+              End-to-end lead enrichment, deduplication, and webhook bridge routing verified B2B prospects directly into Instantly.ai sequences and HubSpot deal stages.
+            </p>
+            <div class="tech-pills">
+              <span class="tech-pill">Webhooks</span>
+              <span class="tech-pill">Instantly.ai</span>
+              <span class="tech-pill">HubSpot Sync</span>
+              <span class="tech-pill">Lead Verification</span>
+            </div>
+          </div>
+
+          <div class="project-footer">
+            <button onclick="openCaseStudy('outbound')" class="ink-link">Inspect Architecture →</button>
+            <button onclick="openInquiryModal('AI Prospecting & Outbound Lead-Gen Workflow')" class="ext-link">Request Workflow →</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Collapsible Full-Stack Engineering Archive -->
+      <div class="archive-toggle-wrap">
+        <button id="archive-toggle-btn" onclick="toggleFullStackArchive()" aria-expanded="false" class="stamp-btn btn-paper">
+          View Full-Stack Engineering Archive (2) ↓
+        </button>
+
+        <div id="fullstack-archive-drawer" class="archive-drawer" style="text-align: left;">
+          <div class="projects-grid">
+            <!-- Archive No. 01 -->
+            <article class="project-card vintage-card">
+              <div>
+                <div class="project-meta-top">
+                  <span class="file-label">ARCHIVE NO. 01 · FULL-STACK AI</span>
+                  <span class="stamp-tag tag-brass">LIVE DEMO</span>
+                </div>
+                <h3 class="project-title">Ethio-Vitality AI</h3>
+                <p class="project-desc">
+                  Bilingual Amharic/English AI health and wellness web platform built with React, FastAPI, and Gemini AI integration.
+                </p>
+                <div class="tech-pills">
+                  <span class="tech-pill">React</span>
+                  <span class="tech-pill">FastAPI</span>
+                  <span class="tech-pill">Gemini API</span>
+                </div>
+              </div>
+
+              <div class="project-footer">
+                <button onclick="openCaseStudy('vitality')" class="ink-link">Inspect Architecture →</button>
+                <a href="https://ethio-vitality-ai.vercel.app" target="_blank" rel="noopener noreferrer" class="ext-link">Live App ↗</a>
+              </div>
+            </article>
+
+            <!-- Archive No. 02 -->
+            <article class="project-card vintage-card">
+              <div>
+                <div class="project-meta-top">
+                  <span class="file-label">ARCHIVE NO. 02 · WEB PLATFORM</span>
+                  <span class="stamp-tag tag-forest">PRODUCTION</span>
+                </div>
+                <h3 class="project-title">ANDITOURS — Cultural Travel Platform</h3>
+                <p class="project-desc">
+                  Full-stack cultural travel discovery and booking platform backed by Supabase relational data storage and REST APIs.
+                </p>
+                <div class="tech-pills">
+                  <span class="tech-pill">Full-Stack</span>
+                  <span class="tech-pill">Supabase</span>
+                  <span class="tech-pill">Vercel &amp; Render</span>
+                </div>
+              </div>
+
+              <div class="project-footer">
+                <button onclick="openCaseStudy('anditours')" class="ink-link">Inspect Architecture →</button>
+                <a href="https://anditours.vercel.app" target="_blank" rel="noopener noreferrer" class="ext-link">Live App ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section IV: Manager Endorsement -->
+  <section class="section-block band-parchment">
+    <div class="container">
+      <div class="reveal-scroll section-header">
+        <h2 class="section-title">Manager Endorsement</h2>
+        <p class="section-subtitle">
+          Direct feedback from team leadership on reliability, communication, and follow-through.
+        </p>
+      </div>
+
+      <div class="reveal-scroll double-rule-box endorsement-card">
+        <div class="endorsement-header">
+          <span class="file-label">LinkedIn Recommendation</span>
+          <a href="https://www.linkedin.com/in/dagmawit-andargachew/" target="_blank" rel="noopener noreferrer" class="stamp-tag tag-crimson" style="text-decoration: none;">
+            Verify on LinkedIn ↗
+          </a>
+        </div>
+
+        <blockquote class="endorsement-quote">
+          “I highly recommend Daisy for her dedication, hard work, and reliability. She consistently demonstrates a strong work ethic, takes responsibility for her tasks, and approaches her work with commitment and professionalism. She is dependable, willing to learn, and always makes an effort to deliver quality results. She has been a valuable member of the team, and I truly appreciate her positive attitude and dedication. Any team would be fortunate to have her.”
+        </blockquote>
+
+        <div class="endorsement-author-box">
+          <div class="endorsement-name">Meklit Mengestu</div>
+          <div class="endorsement-role">
+            Remote Quality Assurance &amp; Administrative Support Specialist | Detail-Oriented, Reliable, and Client-Focused | Strong Communication &amp; Operational Excellence
+          </div>
+          <div class="endorsement-context">
+            December 2, 2026 · Meklit managed Dagmawit (Daisy) directly
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section V: How Working Together Works + Work With Me -->
+  <section id="contact" class="section-block">
+    <div class="container">
+      <div class="reveal-scroll section-header">
+        <h2 class="section-title">How Working Together Works</h2>
+        <p class="section-subtitle">
+          A clear, low-friction onboarding process designed for busy founders and agency teams.
+        </p>
+      </div>
+
+      <div class="reveal-scroll onboarding-strip">
+        <div class="onboard-step">
+          <span class="onboard-step-tag">STEP 01</span>
+          <h3 class="onboard-step-title">15-Min Workflow Audit</h3>
+          <p class="onboard-step-desc">
+            We pinpoint your highest-friction CRM, lead-gen, or daily admin bottlenecks and map out immediate wins.
+          </p>
+        </div>
+        <div class="onboard-step">
+          <span class="onboard-step-tag">STEP 02</span>
+          <h3 class="onboard-step-title">48-Hour System Setup &amp; Access</h3>
+          <p class="onboard-step-desc">
+            Secure tool permissions, pipeline baseline cleanup, and SOP documentation get configured within 48 hours.
+          </p>
+        </div>
+        <div class="onboard-step">
+          <span class="onboard-step-tag">STEP 03</span>
+          <h3 class="onboard-step-title">Daily US-Hours Execution &amp; Reporting</h3>
+          <p class="onboard-step-desc">
+            Consistent daily execution overlapping US business hours with transparent end-of-day progress summaries.
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal-scroll double-rule-box cta-box">
+        <h2 class="section-title">Work With Me</h2>
+        <p class="cta-desc">
+          Need a Technical Virtual Assistant to manage your CRM or a custom AI agent to automate prospecting? Message me directly or copy my email below.
+        </p>
+
+        <div class="cta-actions">
+          <a href="https://www.linkedin.com/in/dagmawit-andargachew/" target="_blank" rel="noopener noreferrer" class="stamp-btn btn-crimson">
+            Message on LinkedIn ↗
+          </a>
+          <a href="mailto:dagmawitandargachew@gmail.com" class="stamp-btn btn-ink">
+            Email Direct ✉
+          </a>
+          <button id="copy-email-btn" onclick="copyEmailAddress()" class="stamp-btn btn-paper">
+            Copy Email
+          </button>
+          <button onclick="openInquiryModal()" class="stamp-btn btn-brass">
+            Draft Quick Brief
+          </button>
+          <a href="https://github.com/Dagi2730" target="_blank" rel="noopener noreferrer" class="stamp-btn btn-paper">
+            Explore GitHub ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Responsive Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Dagmawit (Daisy) Andargachew · Addis Ababa, Ethiopia (US Business Hours)</span>
+    </div>
+  </footer>
+
+  <!-- Blueprint Dossier Modal -->
+  <div id="case-modal" class="modal-backdrop">
+    <div class="modal-sheet double-rule-box">
+      <button onclick="closeCaseModal()" aria-label="Close modal" class="stamp-btn modal-close">✕</button>
+      <span id="modal-tag" class="modal-kicker"></span>
+      <h3 id="modal-title" class="modal-heading"></h3>
+
+      <div>
+        <div class="dossier-block">
+          <span class="dossier-label" style="color: var(--crimson-600);">I. THE BOTTLENECK</span>
+          <p id="modal-problem"></p>
+        </div>
+        <div class="dossier-block">
+          <span class="dossier-label" style="color: var(--forest-700);">II. WHAT WAS ENGINEERED</span>
+          <p id="modal-solution"></p>
+        </div>
+        <div class="dossier-block alt">
+          <span class="dossier-label" style="color: var(--brass-700);">III. OPERATIONAL RESULT</span>
+          <p id="modal-outcome"></p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="stamp-btn btn-ink">
+          Open External Record ↗
+        </a>
+        <button onclick="closeCaseModal()" class="stamp-btn btn-paper">
+          Close Dossier
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Brief Generator Modal -->
+  <div id="inquiry-modal" class="modal-backdrop">
+    <div class="modal-sheet double-rule-box">
+      <button onclick="closeInquiryModal()" aria-label="Close modal" class="stamp-btn modal-close">✕</button>
+      <span class="modal-kicker">Western Union Style Dispatch</span>
+      <h3 class="modal-heading">Draft a Ready-to-Send LinkedIn DM</h3>
+
+      <div class="form-group">
+        <label class="form-label" for="scope-select">Department / Priority</label>
+        <select id="scope-select" onchange="updateGeneratedBrief()" class="form-control">
+          <option value="CRM Audit & Pipeline Cleanup (GoHighLevel / HubSpot / BoldTrail)">CRM Audit &amp; Pipeline Cleanup (GoHighLevel / HubSpot / BoldTrail)</option>
+          <option value="AI Prospecting & Outbound Lead-Gen Workflow">AI Prospecting &amp; Outbound Lead-Gen Workflow</option>
+          <option value="AI Customer Concierge & Automated Inquiry Routing">AI Customer Concierge &amp; Automated Inquiry Routing</option>
+          <option value="Ongoing Technical Virtual Assistant Support (US Hours)">Ongoing Technical Virtual Assistant Support (US Hours)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="scope-notes">Current Tool or Bottleneck (Optional)</label>
+        <input id="scope-notes" oninput="updateGeneratedBrief()" type="text" placeholder="e.g., Cleaning up 3,000 contacts in GoHighLevel..." class="form-control" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="generated-brief">Printed Dispatch Copy</label>
+        <textarea id="generated-brief" rows="4" readonly class="form-control dashed"></textarea>
+      </div>
+
+      <div class="modal-actions" style="border-top: none; padding-top: 4px; margin-top: 8px;">
+        <button onclick="copyBrief()" class="stamp-btn btn-crimson" style="flex: 1;">Copy Dispatch</button>
+        <a href="https://www.linkedin.com/in/dagmawit-andargachew/" target="_blank" rel="noopener noreferrer" class="stamp-btn btn-brass" style="flex: 1;">Open LinkedIn ↗</a>
+      </div>
+      <p id="copy-feedback" class="copy-feedback">★ STAMPED &amp; COPIED TO CLIPBOARD — READY FOR LINKEDIN ★</p>
+    </div>
+  </div>
+
+  <script>
+    // 1. Scroll-Triggered Reveal Observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal-scroll").forEach(el => revealObserver.observe(el));
+
+    // 2. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const iconOpen = document.getElementById("menu-icon-open");
+    const iconClose = document.getElementById("menu-icon-close");
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove("is-open");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+      iconOpen.style.display = "block";
+      iconClose.style.display = "none";
+    }
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener("click", () => {
+        const isOpen = mobileMenu.classList.toggle("is-open");
+        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+        iconOpen.style.display = isOpen ? "none" : "block";
+        iconClose.style.display = isOpen ? "block" : "none";
+      });
+    }
+
+    // 3. Interactive "How I Automate" Switchboard
+    const workflows = {
+      leadgen: [
+        {
+          step: "STATION 01",
+          title: "Target & Enrich",
+          desc: "AI prospecting agent pulls B2B leads by niche and location, scrapes company sites, and verifies decision-maker contacts."
+        },
+        {
+          step: "STATION 02",
+          title: "Personalize Copy",
+          desc: "LLM pipeline drafts tailored opening lines tied to each company's services and removes duplicates automatically."
+        },
+        {
+          step: "STATION 03",
+          title: "Launch Sequences",
+          desc: "Clean records route via webhook into warmed Instantly.ai and Google Workspace domains for multi-step outreach."
+        },
+        {
+          step: "STATION 04",
+          title: "Sync & Book",
+          desc: "Positive replies sync straight to HubSpot or GoHighLevel pipelines with calendar links ready for discovery calls."
+        }
+      ],
+      crm: [
+        {
+          step: "STATION 01",
+          title: "Database Audit",
+          desc: "Export and reconcile fragmented lists across GoHighLevel, BoldTrail, and HubSpot—separating deliverable vs. suppressed contacts."
+        },
+        {
+          step: "STATION 02",
+          title: "Field Standardization",
+          desc: "Map custom properties, tags, and lifecycle stages so every lead enters a single, predictable pipeline structure."
+        },
+        {
+          step: "STATION 03",
+          title: "Automated Triggers",
+          desc: "Configure stage-change rules, task reminders, and SMS/email follow-up sequences so no warm lead goes cold."
+        },
+        {
+          step: "STATION 04",
+          title: "Daily Hygiene",
+          desc: "Ongoing US-hours pipeline updates, bounce cleanup, and weekly health reporting."
+        }
+      ],
+      ops: [
+        {
+          step: "STATION 01",
+          title: "Intake & Triage",
+          desc: "New client forms and inbox requests trigger instant welcome responses and structured workspace folders."
+        },
+        {
+          step: "STATION 02",
+          title: "Calendar & Kickoff",
+          desc: "Acuity Scheduling and Zoom links sync automatically with pre-call questionnaires attached."
+        },
+        {
+          step: "STATION 03",
+          title: "SOP Execution",
+          desc: "Repeatable checklists in Asana, ClickUp, or Trello assign tasks with clear owners and deadlines."
+        },
+        {
+          step: "STATION 04",
+          title: "EOD Dispatch",
+          desc: "End-of-day summary logged before US close so founders always know what moved forward."
+        }
+      ]
+    };
+
+    let currentWorkflowKey = null;
+    let workflowTurnTimer = null;
+
+    function renderWorkflowStations(container, stations) {
+      container.innerHTML = stations.map((s, idx) => `
+        <div class="station-node">
+          <div class="station-card">
+            <div>
+              <div class="station-top">
+                <span class="station-step">${s.step}</span>
+                <span class="station-num">${idx + 1}</span>
+              </div>
+              <h3 class="station-title">${s.title}</h3>
+              <p class="station-desc">${s.desc}</p>
+            </div>
+          </div>
+          ${idx < stations.length - 1 ? '<div class="station-connector-v" aria-hidden="true"></div>' : ''}
+        </div>
+      `).join("");
+    }
+
+    function switchWorkflow(key, btn) {
+      const container = document.getElementById("wf-display");
+      const stations = workflows[key];
+      if (!container || !stations) return;
+
+      // Avoid re-flipping if clicking the already active tab
+      if (btn && currentWorkflowKey === key) return;
+
+      if (btn) {
+        document.querySelectorAll(".wf-tab").forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+      }
+
+      // Clear any pending page-turn timer on rapid clicks
+      if (workflowTurnTimer) {
+        clearTimeout(workflowTurnTimer);
+        workflowTurnTimer = null;
+      }
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Initial render on page load or instant swap when reduced motion is enabled
+      if (!currentWorkflowKey || prefersReducedMotion) {
+        currentWorkflowKey = key;
+        container.classList.remove("page-turn-out", "page-turn-in-start");
+        renderWorkflowStations(container, stations);
+        return;
+      }
+
+      currentWorkflowKey = key;
+
+      // Phase 1: Turn current operations sheet out around the left spine
+      container.classList.remove("page-turn-in-start");
+      container.classList.add("page-turn-out");
+
+      workflowTurnTimer = setTimeout(() => {
+        // Phase 2: Swap station contents at midpoint and sweep incoming sheet flat
+        renderWorkflowStations(container, stations);
+        container.classList.remove("page-turn-out");
+        container.classList.add("page-turn-in-start");
+
+        // Force reflow so browser registers starting 3D angle before transitioning to rest
+        void container.offsetWidth;
+
+        requestAnimationFrame(() => {
+          container.classList.remove("page-turn-in-start");
+        });
+
+        workflowTurnTimer = null;
+      }, 220);
+    }
+
+    // Initialize default workflow tab on page load
+    switchWorkflow("leadgen");
+
+    // 4. Selected Builds Filter & Full-Stack Archive Toggle
+    function filterProjects(category, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      document.querySelectorAll("#project-grid .project-card").forEach(card => {
+        const cats = card.getAttribute("data-category");
+        card.style.display = (category === "all" || cats.includes(category)) ? "flex" : "none";
+      });
+    }
+
+    function toggleFullStackArchive() {
+      const drawer = document.getElementById("fullstack-archive-drawer");
+      const btn = document.getElementById("archive-toggle-btn");
+      const isOpen = drawer.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+      btn.textContent = isOpen
+        ? "Hide Full-Stack Engineering Archive ↑"
+        : "View Full-Stack Engineering Archive (2) ↓";
+    }
+
+    // 5. Case Study Dossier Modal
+    const caseStudies = {
+      leadgen: {
+        tag: "FILE NO. 01 · AI AGENT ARCHITECTURE",
+        title: "LeadGen AI — Autonomous Prospecting Agent",
+        problem: "Manual B2B prospecting, company website reviews, and writing personalized cold outreach emails across multiple client accounts created heavy repetitive bottlenecks.",
+        solution: "Engineered a multi-workspace FastAPI + React prospecting pipeline that automates B2B lead discovery by target niche and location, analyzes company websites via LLM workflows, and drafts tailored outreach sequences.",
+        outcome: "Replaced manual lead research and email drafting with structured, campaign-ready prospect records and clean CSV/CRM exports built for Instantly.ai and CRM pipelines.",
+        link: "https://github.com/Dagi2730"
+      },
+      crm: {
+        tag: "FILE NO. 02 · MULTI-CRM & OUTBOUND OPS",
+        title: "Multi-CRM Pipeline & Outbound Infrastructure",
+        problem: "Fragmented lead data across GoHighLevel, BoldTrail, and HubSpot caused missed follow-ups, duplicate records, and untracked outbound campaign replies.",
+        solution: "Executed full database audits, standardized multi-stage pipelines and custom fields across GoHighLevel, BoldTrail, and HubSpot, and configured warmed Google Workspace & Instantly.ai domains.",
+        outcome: "Delivered multi-stage pipeline standardization, clean contact segmentation, and automated multi-step follow-up sequences managed daily during US hours.",
+        link: "https://www.linkedin.com/in/dagmawit-andargachew/"
+      },
+      concierge: {
+        tag: "FILE NO. 03 · AI CONCIERGE & BOOKING",
+        title: "Multi-Intent AI Customer & Lead Concierge",
+        problem: "Incoming prospect questions and scheduling requests sat unaddressed in shared inboxes, slowing response times and losing high-intent discovery calls.",
+        solution: "Built a multi-intent AI concierge connected to a structured RAG knowledge base for accurate FAQ retrieval, intent classification, and automated calendar booking handoff.",
+        outcome: "Enabled instant 24/7 FAQ resolution and friction-free appointment booking while routing qualified leads straight into the CRM.",
+        link: "https://www.linkedin.com/in/dagmawit-andargachew/"
+      },
+      outbound: {
+        tag: "FILE NO. 04 · WORKFLOW AUTOMATION & ROUTING",
+        title: "Automated Outbound & Follow-Up Engine",
+        problem: "Moving enriched B2B prospect lists into sending tools and syncing positive replies into HubSpot required error-prone manual CSV exports and copy-pasting.",
+        solution: "Wired automated enrichment, email verification, deduplication, and webhook triggers connecting lead sources directly into Instantly.ai campaigns and HubSpot deal stages.",
+        outcome: "Achieved zero manual CSV copy-pasting with automatic lead deduplication and real-time reply routing into active sales pipelines.",
+        link: "https://www.linkedin.com/in/dagmawit-andargachew/"
+      },
+      vitality: {
+        tag: "ARCHIVE NO. 01 · FULL-STACK AI PLATFORM",
+        title: "Ethio-Vitality AI",
+        problem: "Users needed accessible, culturally relevant health and wellness guidance in both Amharic and English with structured role-based workflows.",
+        solution: "Built a full-stack React and FastAPI application powered by Gemini AI, complete with bilingual UI switching, interactive guidance flows, and cloud deployment.",
+        outcome: "Delivered a fast, mobile-responsive AI platform live in production on Vercel.",
+        link: "https://ethio-vitality-ai.vercel.app"
+      },
+      anditours: {
+        tag: "ARCHIVE NO. 02 · FULL-STACK WEB APPLICATION",
+        title: "ANDITOURS — Cultural Travel Platform",
+        problem: "Tour operators needed a clean digital storefront to showcase cultural itineraries and capture structured traveler booking inquiries.",
+        solution: "Developed an end-to-end web application backed by Supabase relational storage and REST APIs on Render with a responsive Vercel frontend.",
+        outcome: "Streamlined itinerary discovery and inquiry capture across desktop and mobile devices.",
+        link: "https://anditours.vercel.app"
+      }
+    };
+
+    function openCaseStudy(id) {
+      const data = caseStudies[id];
+      if (!data) return;
+      document.getElementById("modal-tag").textContent = data.tag;
+      document.getElementById("modal-title").textContent = data.title;
+      document.getElementById("modal-problem").textContent = data.problem;
+      document.getElementById("modal-solution").textContent = data.solution;
+      document.getElementById("modal-outcome").textContent = data.outcome;
+      document.getElementById("modal-link").href = data.link;
+      document.getElementById("case-modal").classList.add("is-open");
+    }
+
+    function closeCaseModal() {
+      document.getElementById("case-modal").classList.remove("is-open");
+    }
+
+    // 6. Quick Brief Generator & Clipboard Utilities
+    function updateGeneratedBrief() {
+      const scope = document.getElementById("scope-select").value;
+      const notes = document.getElementById("scope-notes").value.trim();
+      const noteText = notes ? ` Specifically, we're looking at: ${notes}.` : "";
+      document.getElementById("generated-brief").value =
+        `Hi Daisy — I came across your portfolio and would love to chat about help with ${scope}.${noteText} Are you available for a quick 15-minute chat during US business hours this week?`;
+    }
+
+    function openInquiryModal(preset) {
+      const select = document.getElementById("scope-select");
+      if (preset) {
+        select.value = preset;
+      }
+      updateGeneratedBrief();
+      document.getElementById("copy-feedback").classList.remove("is-visible");
+      document.getElementById("inquiry-modal").classList.add("is-open");
+    }
+
+    function closeInquiryModal() {
+      document.getElementById("inquiry-modal").classList.remove("is-open");
+    }
+
+    function fallbackCopyText(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      temp.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        // Ignore if blocked
+      }
+      document.body.removeChild(temp);
+    }
+
+    async function copyBrief() {
+      const textarea = document.getElementById("generated-brief");
+      const feedback = document.getElementById("copy-feedback");
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(textarea.value);
+        } catch (err) {
+          fallbackCopyText(textarea.value);
+        }
+      } else {
+        fallbackCopyText(textarea.value);
+      }
+      feedback.classList.add("is-visible");
+    }
+
+    async function copyEmailAddress() {
+      const email = "dagmawitandargachew@gmail.com";
+      const btn = document.getElementById("copy-email-btn");
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch (err) {
+          fallbackCopyText(email);
+        }
+      } else {
+        fallbackCopyText(email);
+      }
+      btn.textContent = "Copied! ✓";
+      setTimeout(() => {
+        btn.textContent = "Copy Email";
+      }, 2400);
+    }
+
+    // Close modals when clicking outside the sheet
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) {
+          backdrop.classList.remove("is-open");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
